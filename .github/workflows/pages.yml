@@ -31,17 +31,25 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
+
           html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r'<script\b[^>]*>(.*?)</script>', html, flags=re.S | re.I)
+          scripts = re.findall(r'<script\\b[^>]*>(.*?)</script>', html, flags=re.S | re.I)
           assert len(scripts) == 1, f"Expected one inline script, found {len(scripts)}"
           Path("/tmp/fole-inline.js").write_text(scripts[0], encoding="utf-8")
-          ids = re.findall(r'\bid="([^"]+)"', html)
+
+          ids = re.findall(r'\\bid="([^"]+)"', html)
           duplicates = sorted({item for item in ids if ids.count(item) > 1})
           assert not duplicates, f"Duplicate HTML IDs: {duplicates}"
-          assert "P.jamLastType" in html, "Alternating improvisation state missing"
-          assert "P.en=Math.max(0,P.en-dt*2.5)" not in html, "Improvisation progress decay returned"
-          assert html.count("Improviso: alterne melodia e baixos até completar 100%") >= 2, "Both improvisation chapters need clear instructions"
-          print(f"HTML checks passed: {len(ids)} unique IDs; inline JS extracted.")
+
+          # Validate the current control model, not obsolete bass/fole instructions.
+          assert "function usesAllKeys()" in html, "Key availability logic is missing"
+          assert "P.bossMode||l.ty==='jam'||l.wideKeys" in html, "Special-stage key rules changed"
+          assert "if(b&&n>2&&!usesAllKeys())" in html, "Normal stages must reject A/S/D"
+          assert "P.jamLastType" in html, "Alternating six-key improvisation state is missing"
+          assert "ty:'swell'" not in html, "Obsolete fole-pressure stage returned"
+          assert "Improviso: alterne melodia e baixos até completar 100%" not in html, "Obsolete bass instructions returned"
+
+          print(f"HTML checks passed: {len(ids)} unique IDs; current QWE/special-key rules verified.")
           PY
           node --check /tmp/fole-inline.js
       - name: Check repository entry point
