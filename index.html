@@ -444,10 +444,10 @@ function down(id){
     P.combo=(P.combo||0)+1;
     P.score=(P.score||0)+25+Math.min(75,P.combo*3);
     refreshHud();
-    msg(P.en>=100?'Improviso completo!':`Boa! Improviso ${Math.round(P.en)}% · agora toque uma nota ${type==='grave'?'aguda (A S D)':'grave (Q W E)'}.`);
+    msg(P.en>=100?'Improviso completo!':`Boa! Improviso ${Math.round(P.en)}% · agora toque uma nota ${type==='grave'?'teclas A S D':'teclas Q W E'}.`);
     checkpoint();
    }else{
-    msg(`Agora toque uma nota ${type==='grave'?'aguda (A S D)':'grave (Q W E)'} para continuar o improviso.`);
+    msg(`Agora toque uma nota do grupo ${type==='grave'?'A S D':'Q W E'} para continuar o improviso.`);
    }
    P.last=id;
   }
@@ -493,7 +493,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k===';')k='ç';if(k===' ')e.preventDefault();keys[k]=0;if(k.length==1){if(KL.includes(k))up('k'+KL.indexOf(k))}});
 // Ao perder o foco da janela, solta todas as teclas para não ficarem "presas".
-addEventListener('blur',()=>{keys={};drag=0;releaseAll()});
+addEventListener('blur',()=>{keys={};releaseAll()});
 
 function card(h,b,fn){ui.innerHTML=`<div class=card>${h}<button class=go id=ok>${b}</button></div>`;ui.style.display='flex';$('#ok').onclick=()=>{ui.style.display='none';fn()}}
 const msg=s=>$('#msg').textContent=s;
