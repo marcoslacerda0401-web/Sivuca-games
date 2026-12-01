@@ -302,7 +302,7 @@ scenes:[
 ['Um nome para os palcos','O maestro Nelson Ferreira considera o nome Severino Dias de Oliveira comprido para os palcos e sugere Sivuca. O apelido acompanha o músico pelo resto da carreira.','Voz dramatizada — colega de rádio','“O rádio abre uma porta. O estudo ajuda a atravessá-la.”'],
 ['Aprender e gravar','Em 1948, Sivuca estuda harmonia e orquestração com Guerra-Peixe e passa a trabalhar na Rádio Jornal do Commercio. Em 1950, grava com Humberto Teixeira repertório ligado ao baião; “Adeus, Maria Fulô” se tornaria uma de suas gravações marcantes.','Narrador','A sanfona agora viaja também pelas ondas do rádio e pelos discos.']
 ]},
-{c:'Rio de Janeiro',n:'Rio',y:'1955–1958',col:['#7a1f3d','#f2a65a'],t:'Em abril de 1955, Sivuca muda-se para o Rio de Janeiro e trabalha como artista contratado da Rádio e TV Tupi. A cidade amplia seu contato com a cena musical brasileira.',tip:'Toque a corrida de notas no tempo indicado.',g:'Corrida de notas: complete a sequência',ty:'run',lim:18,s:['k0','k1','k2','k3','k4','k5','k4','k3','k2','k1','k0','k1','k3','k5','k4','k2','k0','k2','k4','k5','k3','k1','k0','k3'],o:'A experiência no rádio e na televisão amplia o alcance de sua música e abre caminho para apresentações internacionais.',a:'Dedos velozes',
+{c:'Rio de Janeiro',n:'Rio',y:'1955–1958',col:['#7a1f3d','#f2a65a'],t:'Em abril de 1955, Sivuca muda-se para o Rio de Janeiro e trabalha como artista contratado da Rádio e TV Tupi. A cidade amplia seu contato com a cena musical brasileira.',tip:'Toque a corrida de notas no tempo indicado.',g:'Corrida de notas: complete a sequência',ty:'run',lim:24,s:['k0','k1','k2','k3','k4','k5','k4','k3','k2','k1','k0','k1','k3','k5','k4','k2','k0','k2','k4','k5','k3','k1','k0','k3'],o:'A experiência no rádio e na televisão amplia o alcance de sua música e abre caminho para apresentações internacionais.',a:'Dedos velozes',
 scenes:[
 ['Chegada ao Rio','Abril de 1955. Sivuca chega ao Rio de Janeiro, um dos grandes centros de produção cultural do país. A mudança marca uma nova etapa de sua carreira.','Narrador','A cidade oferece estúdios, emissoras e encontros com músicos de diferentes trajetórias.'],
 ['Rádio e televisão','Durante cerca de três anos, Sivuca trabalha como artista contratado da Rádio e TV Tupi. O público passa a conhecer melhor seu trabalho.','Voz dramatizada — produtor','“O programa está prestes a começar. Prepare a sanfona.”'],
@@ -337,7 +337,7 @@ let P={i:0},held={},bx=.5,bt=.5,pb=.5,pr=0,drag=0,keys={},parts=[],gt=0;
 const scoreEl=$('#score'),bestEl=$('#best'),stageEl=$('#stage');
 function minimumScore(l){
  if(P.bossMode)return Math.ceil((P.bossSequence||[]).length*115);
- if(l.ty==='seq'||l.ty==='run')return Math.ceil((l.s||[]).length*(145+(P.i||0)*3));
+ if(l.ty==='seq'||l.ty==='run')return Math.ceil((l.s||[]).length*(115+(P.i||0)*2));
  if(l.ty==='jam')return 200;
  if(l.ty==='swell')return 600;
  return 0;
@@ -424,8 +424,8 @@ function backing(on){
   step++;
  },beat);
 }
-function rhythmConfig(){if(P.bossMode)return {beat:.48,perfect:.12,good:.23,ok:.38}; // boss: ritmo acelerado e pouca margem
- const i=P.i||0;return {beat:Math.max(.48,.72-i*.04),perfect:.16,good:.30,ok:.48}}
+function rhythmConfig(){if(P.bossMode)return {beat:.52,perfect:.16,good:.29,ok:.44}; // duelo especial, com uma margem justa
+ const i=P.i||0;return {beat:Math.max(.60,.82-i*.035),perfect:.19,good:.35,ok:.56}}
 function rhythmTiming(){const c=rhythmConfig(),target=(P.rhythmStart||gt+2.2)+(P.step||0)*c.beat,offset=gt-target,abs=Math.abs(offset);return {target,offset,abs,grade:abs<=c.perfect?'PERFEITO':abs<=c.good?'BOM':abs<=c.ok?'OK':'FORA DO TEMPO'}}
 function down(id){
  init();if(held[id])return;
@@ -474,7 +474,7 @@ function down(id){
     }else{
      P.judgement=correct?'FORA DO TEMPO':'NOTA ERRADA';P.judgementColor='#ff9c88';
      P.combo=0;P.miss=(P.miss||0)+1;P.score=(P.score||0)+10;
-     msg(correct?'Fora do tempo! A próxima nota já vem.':'Nota errada! Continue acompanhando a sequência.');
+     msg(correct?'Fora do tempo! A próxima nota já vem.':`Era ${KL[+expected.slice(1)].toUpperCase()}. Acompanhe a pista iluminada e tente a próxima.`);
     }
     if(P.ty==='run'&&!P.t)P.t=.001;
     checkpoint();refreshHud();
@@ -682,12 +682,12 @@ function logic(dt){if(!P.play||P.done||P.paused)return;const l=LV[P.i];
 if(l.ty==='seq'||l.ty==='run'){
  if(l.ty==='run'&&!P.bossMode&&P.t){P.t+=dt;if(P.t>l.lim){
   // Estourou o tempo: reinicia a sequência e zera a pontuação acumulada, para não somar entre tentativas.
-  P.step=0;P.t=0;P.combo=0;P.score=0;P.hits=0;P.perfect=0;P.miss=0;P.totalTiming=0;P.bl=null;P.rhythmStart=gt+2.2;
-  msg('O tempo acabou. A sequência e a pontuação foram reiniciadas; siga a tecla iluminada.');refreshHud();checkpoint();}}
+  P.step=0;P.t=0;P.combo=0;P.bl=null;P.rhythmStart=gt+2.2;
+  msg('O tempo da rodada acabou. A sequência recomeça, mas seus pontos continuam.');refreshHud();checkpoint();}}
  const seq=activeSequence(),target=(P.rhythmStart||gt+2.2)+(P.step||0)*rhythmConfig().beat;
  if(seq[P.step]&&gt>target+rhythmConfig().ok){
-  P.step++;P.combo=0;P.miss=(P.miss||0)+1;P.judgement='NOTA PERDIDA';P.judgementColor='#ff9c88';P.judgementAt=gt;
-  msg('Nota perdida! Acompanhe a próxima na linha de execução.');checkpoint();refreshHud();
+  const missed=seq[P.step];P.step++;P.combo=0;P.miss=(P.miss||0)+1;P.judgement='NOTA PERDIDA';P.judgementColor='#ff9c88';P.judgementAt=gt;
+  msg('A nota era '+KL[+missed.slice(1)].toUpperCase()+'. Continue acompanhando a sequência.');checkpoint();refreshHud();
   if(P.step>=seq.length)win();
  }
  if(Math.floor(gt*2)!==Math.floor((gt-dt)*2))checkpoint();
@@ -735,8 +735,8 @@ function drawRhythmStage(l){
  x.fillStyle='#ffffff12';x.fillRect(14,hit-5,372,10);
  x.fillStyle='#fff0c9';x.globalAlpha=.9;x.fillRect(14,hit,372,2);x.globalAlpha=1;
  x.fillStyle='#ffe2a0';x.font='800 8px system-ui';x.textAlign='left';x.fillText('TOQUE NA LINHA · TECLAS INDICADAS EM CADA PISTA',15,hit+17);
- if(P.judgement&&gt-(P.judgementAt||0)<.85){
-  const fade=1-(gt-(P.judgementAt||0))/.85;x.save();x.globalAlpha=Math.max(0,fade);x.textAlign='center';x.font='900 17px system-ui';x.fillStyle=P.judgementColor||'#fff0c9';x.shadowColor=P.judgementColor||'#fff0c9';x.shadowBlur=16;x.fillText(P.judgement,200,76-Math.max(0,gt-(P.judgementAt||0))*13);x.restore();
+ if(P.judgement&&gt-(P.judgementAt||0)<1.1){
+  const fade=1-(gt-(P.judgementAt||0))/1.1;x.save();x.globalAlpha=Math.max(0,fade);x.textAlign='center';x.font='900 17px system-ui';x.fillStyle=P.judgementColor||'#fff0c9';x.shadowColor=P.judgementColor||'#fff0c9';x.shadowBlur=16;x.fillText(P.judgement,200,76-Math.max(0,gt-(P.judgementAt||0))*13);x.restore();
  }
  // live timing pulse
  const beatPhase=((gt-start)%beat+beat)%beat;
@@ -808,7 +808,7 @@ chips();$('#journal').onclick=showJournal;$('#about').onclick=showAbout;
  $('#vol').oninput=e=>{volume=Number(e.target.value)/100;if(master)master.gain.setTargetAtTime(muted?0:volume,ac.currentTime,.04);};
  $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'Ativar som':'Silenciar';if(master)master.gain.setTargetAtTime(muted?0:volume,ac.currentTime,.04);};
  msg('Dê ar ao fole: segure ESPAÇO (ou arraste / use ← →). Melodia: Q W E A S D.');requestAnimationFrame(loop);
-ui.style.display='flex';ui.innerHTML=`<div class=card style="border:0;background:none"><h1>FOLE</h1><h2>A jornada de Mestre Sivuca</h2><p>Você acompanha <b>Mestre Sivuca</b> desde a infância em Itabaiana até sua consagração como músico de alcance internacional. Cada capítulo revela um momento real de sua trajetória e propõe um desafio musical inspirado nele.</p><button class=go id=n>Começar</button><button class="go alt" id=adm>🔧 Modo admin</button>${(save.current||(save.d>0&&save.d<LV.length))?'<button class=go id=cn>Continuar jornada</button>':''}<p class=f>Como jogar: segure ESPAÇO (ou arraste o fole / use ← →) para dar ar. Melodia: Q W E A S D. As notas iluminadas indicam a sequência. O progresso do desafio é salvo automaticamente.</p><p class=f>As cenas e diálogos são dramatizações; não são falas reais de Sivuca ou de pessoas próximas. As escolhas mudam apenas a experiência do jogador, não os fatos históricos.</p></div>`;
+ui.style.display='flex';ui.innerHTML=`<div class=card style="border:0;background:none"><h1>FOLE</h1><h2>A jornada de Mestre Sivuca</h2><p>Você acompanha <b>Mestre Sivuca</b> desde a infância em Itabaiana até sua consagração como músico de alcance internacional. Cada capítulo revela um momento real de sua trajetória e propõe um desafio musical inspirado nele.</p><button class=go id=n>Começar</button><button class="go alt" id=adm>🔧 Modo admin</button>${(save.current||(save.d>0&&save.d<LV.length))?'<button class=go id=cn>Continuar jornada</button>':''}<p class=f>Como jogar: segure ESPAÇO (ou arraste o fole / use ← →) para dar ar. Melodia: Q W E A S D. As notas iluminadas indicam a sequência. Espere cada nota chegar à linha antes de tocar; se errar, o jogo mostra a tecla correta. O progresso é salvo automaticamente.</p><p class=f>As cenas e diálogos são dramatizações; não são falas reais de Sivuca ou de pessoas próximas. As escolhas mudam apenas a experiência do jogador, não os fatos históricos.</p></div>`;
 $('#n').onclick=()=>{save.current=null;sv();ui.style.display='none';init();arrive(0)};
 $('#adm').onclick=()=>{setAdmin(true);ui.style.display='none';init()};
 $('#admin').onclick=()=>setAdmin(!adminOn);
