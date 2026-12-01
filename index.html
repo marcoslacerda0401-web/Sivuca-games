@@ -6,8 +6,7 @@
 <style>
 :root{
   --ink:#fff4df;--sun:#ffd166;--red:#ef765b;--night:#100d20;
-  --panel:rgba(25,19,43,.94);--line:rgba(255,209,102,.35);
-  box-sizing:border-box
+  --panel:rgba(25,19,43,.94);--line:rgba(255,209,102,.35)
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--night);color:var(--ink);
@@ -74,7 +73,9 @@ em{color:#d9c1e8;font-style:normal;font-size:12px}
 .go{font:800 15px ui-rounded,system-ui,sans-serif;margin:7px 4px;padding:12px 23px;border:0;border-radius:30px;
   background:linear-gradient(135deg,#ffe08a,#f3ad43);color:#291932;
   box-shadow:0 5px 0 #9d632c;cursor:pointer}
- .go:active{transform:translateY(3px);box-shadow:0 2px 0 #9d632c}\n.go:focus-visible,.b:focus-visible,.k:focus-visible,#tools button:focus-visible,#map button:focus-visible,#mute:focus-visible{outline:3px solid #fff4a8;outline-offset:3px}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #9d632c}
+.go:focus-visible,.b:focus-visible,.k:focus-visible,#tools button:focus-visible,#map button:focus-visible,#mute:focus-visible{outline:3px solid #fff4a8;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 .statline{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
 .stat{padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#ffffff09}
 .stat b{display:block;color:var(--sun);font-size:18px}
@@ -147,6 +148,7 @@ em,.card .eyebrow{color:#d9b77e;letter-spacing:.14em}
 .go{font:800 14px system-ui;letter-spacing:.04em;margin:8px 5px;padding:13px 24px;border:1px solid #ffe2a2;border-radius:999px;background:linear-gradient(135deg,#f7d58e,#c98c50);color:#211b1a;box-shadow:0 6px 0 #76502f,0 12px 28px #0005;transition:transform .15s,filter .15s}
 .go:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #76502f}
+.go.alt{background:linear-gradient(135deg,#2a3850,#18233a);color:#f0dcb4;border:1px solid #ffffff30;box-shadow:0 6px 0 #0c1424,0 12px 28px #0005}
 .stat{border:1px solid #ffffff20;border-radius:16px;background:#ffffff08;padding:12px 17px}
 .stat b{color:#f5cd7d}
 .card .fact{border-left:3px solid #e8bd75;background:#ffffff08;border-radius:0 12px 12px 0}
@@ -220,6 +222,11 @@ canvas{width:min(100%,calc(42dvh * 1.6),900px);max-height:42dvh;margin:6px auto;
 #tools{align-items:center;min-height:42px}
 #pause{border:1px solid #ffffff25;border-radius:999px;padding:8px 14px;background:#172235;color:#f3d49a;font-weight:800;font-size:11px;cursor:pointer}
 #pause:disabled{opacity:.4;cursor:default}
+#admin.adm-on{background:#5a3b1c;border-color:#f6c66e;color:#ffe3a2}
+/* Teclado colado ao palco; mensagem de feedback acima do palco */
+#map{order:1}#tools{order:2}#hud{order:3}#goalbar{order:4}#msg{order:5}canvas{order:6}#kb{order:7}#soundbar{order:8}
+#kb{gap:2px;border-top:0;border-bottom:1px solid #ffffff14}
+#bs,#ks{gap:2px}
 #pause:hover:not(:disabled){background:#293952;border-color:#f6c66e88}
 #msg{font-weight:600}
 #map button:focus-visible,#pause:focus-visible{outline:3px solid #ffe6a8;outline-offset:2px}
@@ -249,16 +256,39 @@ canvas{image-rendering:auto}
 #msg{transition:background .2s}
 @media(max-width:520px){#goalbar{gap:7px;padding:7px 10px;font-size:9px}#goaltext{white-space:normal;max-width:43%}.card .pass-panel{gap:5px}.card .pass-panel>div{padding:10px 5px}}
 
-.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.admin-grid .go{font-size:clamp(11px,2vw,14px);padding:12px 8px}@media(max-width:480px){.admin-grid{grid-template-columns:1fr}}</style>
-<meta name="theme-color" content="#100d20"><meta name="description" content="Uma aventura musical e biográfica sobre Mestre Sivuca, músico paraibano."><meta property="og:type" content="website"><meta property="og:title" content="FOLE — A Jornada de Mestre Sivuca"><meta property="og:description" content="Uma aventura musical e biográfica pela trajetória de Mestre Sivuca."><meta name="color-scheme" content="dark"><link rel="icon" type="image/svg+xml" href="./favicon.svg">
-</head><body><div id="a"><div id="map" role="navigation" aria-label="Capítulos da jornada"></div><div id="tools"><button id="journal" type="button">📖 Diário</button><button id="about" type="button">✦ Sobre Sivuca</button><button id="pause" type="button" disabled>Ⅱ Pausar</button><button id="admin" type="button" title="Acesso administrativo">⚙ ADM</button></div><div id="hud"><span class="tag" id="stage">JORNADA MUSICAL</span><span>⭐ <strong id="score">0</strong></span><span class="tag" id="best">Recorde: —</span></div><div id="goalbar" aria-live="polite"><span id="goaltext">Meta para avançar</span><div id="goaltrack"><i id="goalfill"></i></div><span id="goalpercent">0%</span></div><canvas id="c" width="800" height="500" role="img" aria-label="Ilustração da sanfona e indicador de pressão do fole"></canvas><div id="msg" role="status" aria-live="polite" aria-atomic="true"></div><div id="soundbar"><span>🔊 Som</span><input id="vol" type="range" min="0" max="100" value="72" aria-label="Volume do jogo"><button id="mute" type="button">Silenciar</button><span id="combo">Combo ×0</span></div><div id="kb" role="group" aria-label="Teclado musical: botões vermelhos para baixos e teclas claras para melodia"><div id="bs"></div><div id="ks"></div></div><div id="fl"></div><div id="travel" aria-live="polite"></div><div id="ui"></div></div>
+/* Teclas de melodia mais próximas: bloco compacto e centralizado */
+#kb{align-items:center}
+#ks{width:min(100%,420px);gap:2px}
+/* Avião suave: anima só transform (GPU), sem recalcular layout a cada quadro */
+.travel-route{--rw:min(70vw,460px)}
+.travel-plane{left:0;will-change:transform;backface-visibility:hidden;animation:flyAcross2 2.2s cubic-bezier(.4,.05,.3,1) forwards}
+@keyframes flyAcross2{
+ 0%{transform:translate3d(0,18px,0) rotate(-8deg)}
+ 50%{transform:translate3d(calc(var(--rw) * .5 - 22px),-28px,0) rotate(3deg)}
+ 100%{transform:translate3d(calc(var(--rw) - 44px),-4px,0) rotate(8deg)}
+}
+.travel-cloud{will-change:translate}
+.travel-copy h2{text-shadow:0 4px 14px #0008}
+.travel-plane{animation:none!important}
+</style>
+<meta name="theme-color" content="#100d20"><meta name="description" content="Uma aventura musical e biográfica sobre Mestre Sivuca, músico paraibano."><meta property="og:type" content="website"><meta property="og:title" content="FOLE — A Jornada de Mestre Sivuca"><meta property="og:description" content="Uma aventura musical e biográfica pela trajetória de Mestre Sivuca."><meta name="color-scheme" content="dark"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6c66e'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23201a19'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+</head><body><div id="a"><div id="map" role="navigation" aria-label="Capítulos da jornada"></div><div id="tools"><button id="journal" type="button">📖 Diário</button><button id="about" type="button">✦ Sobre Sivuca</button><button id="admin" type="button">🔧 Admin</button><button id="pause" type="button" disabled>Ⅱ Pausar</button></div><div id="hud"><span class="tag" id="stage">JORNADA MUSICAL</span><span>⭐ <strong id="score">0</strong></span><span class="tag" id="best">Recorde: —</span></div><div id="goalbar"><span id="goaltext">Meta para avançar</span><div id="goaltrack"><i id="goalfill"></i></div><span id="goalpercent">0%</span></div><canvas id="c" width="800" height="500" role="img" aria-label="Ilustração da sanfona e indicador de pressão do fole"></canvas><div id="msg" role="status" aria-live="polite" aria-atomic="true"></div><div id="soundbar"><span>🔊 Som</span><input id="vol" type="range" min="0" max="100" value="72" aria-label="Volume do jogo"><button id="mute" type="button">Silenciar</button><span id="combo">Combo ×0</span></div><div id="kb" role="group" aria-label="Teclado musical: seis teclas de melodia (Q W E A S D)"><div id="ks"></div></div><div id="fl"></div><div id="travel" aria-live="polite"></div><div id="ui"></div></div>
 <script>
+// Polyfill de roundRect para navegadores/WebViews antigos (Safari < 16, etc.)
+if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){
+ CanvasRenderingContext2D.prototype.roundRect=function(px,py,w,h,r){
+  r=Math.max(0,Math.min(Array.isArray(r)?(r[0]||0):(r||0),w/2,h/2));
+  this.moveTo(px+r,py);this.arcTo(px+w,py,px+w,py+h,r);this.arcTo(px+w,py+h,px,py+h,r);
+  this.arcTo(px,py+h,px,py,r);this.arcTo(px,py,px+w,py,r);this.closePath();
+ };
+}
 const $=s=>document.querySelector(s),cv=$('#c'),x=cv.getContext('2d'),W=400,H=250,ui=$('#ui');
 x.scale(2,2);
 let ac,mg,bk,save={d:0,ach:[],best:{},choices:[]};
 try{Object.assign(save,JSON.parse(localStorage.fole||'{}'))}catch(e){}
 const sv=()=>{try{localStorage.fole=JSON.stringify(save)}catch(e){}};
-const KF=[392,440,494,523,587,659,698,784],BF=[[98,147,196],[131,196,262],[147,220,294],[87,131,175]],KL='qwerasdf',BL='1234',BN=['Sol','Dó','Ré','Fá'];
+let adminOn=!!save.admin;
+const KF=[392,440,494,523,587,659],KL='qweasd';
 const LV=[
 {c:'Itabaiana',n:'Itabaiana',y:'1939–1945',col:['#3b1d6e','#e07a3a'],t:'Severino Dias de Oliveira nasceu em Itabaiana, Paraíba, em 26 de maio de 1930. Em 13 de junho de 1939, aos nove anos, seu pai levou para casa uma sanfona de dois baixos que havia comprado para o irmão. O menino começou a experimentar o instrumento — e não parou mais.',tip:'Explore o primeiro tema: controle o fole e acompanhe as notas iluminadas.',g:'Primeiro tema: fole + melodia',ty:'seq',s:['k0','k1','k2','k4','k2','k1','k0','k2','k4','k5','k4','k2','k1','k0','k1','k2','k3','k2','k1','k0'],o:'A infância em Itabaiana foi o primeiro capítulo de uma trajetória que atravessaria fronteiras.',a:'Primeiro acorde',
 scenes:[
@@ -266,13 +296,13 @@ scenes:[
 ['O som encontra seu caminho','Sem músicos na família, Severino aprende a tocar de maneira autodidata. A prática transforma a curiosidade inicial em domínio do instrumento.','Voz dramatizada — familiar','“Tente mais uma vez. Cada tentativa encontra um som diferente.”'],
 ['As primeiras apresentações','Ainda criança e adolescente, Sivuca toca em festas, casamentos e encontros populares pelo interior. A música passa a fazer parte de sua vida cotidiana.','Narrador','O menino que aprendeu a explorar a sanfona começa a descobrir o que significa tocar para os outros.']
 ]},
-{c:'Recife',n:'Recife',y:'1945–1950',col:['#14405a','#2a9d8f'],t:'Aos 15 anos, Sivuca segue para Recife e participa do programa de calouros Divertimentos Guararapes, na Rádio Clube de Pernambuco. O maestro Nelson Ferreira o apresenta ao público com o nome artístico Sivuca. Em 1948, estuda harmonia e arranjo com Guerra-Peixe e trabalha na Rádio Jornal do Commercio. Em 1950, grava em parceria com Humberto Teixeira.',tip:'Alterne os baixos com a melodia para construir uma levada.',g:'Baixo + melodia: siga o brilho',ty:'seq',s:['b0','k4','k3','k4','b1','k3','k2','k3','b0','k1','k2','b1','k3','k4','b0','k5','k4','k3','b1','k2','k1','k0','b0','k2'],o:'Recife transforma o talento em profissão e prepara Sivuca para novos palcos.',a:'Baião no baixo',
+{c:'Recife',n:'Recife',y:'1945–1950',col:['#14405a','#2a9d8f'],t:'Aos 15 anos, Sivuca segue para Recife e participa do programa de calouros Divertimentos Guararapes, na Rádio Clube de Pernambuco. O maestro Nelson Ferreira o apresenta ao público com o nome artístico Sivuca. Em 1948, estuda harmonia e arranjo com Guerra-Peixe e trabalha na Rádio Jornal do Commercio. Em 1950, grava em parceria com Humberto Teixeira.',tip:'Siga as notas iluminadas e mantenha a levada no ritmo.',g:'Melodia em levada: siga o brilho',ty:'seq',s:['k0','k4','k3','k4','k2','k3','k2','k3','k0','k1','k2','k2','k3','k4','k0','k5','k4','k3','k2','k2','k1','k0','k0','k2'],o:'Recife transforma o talento em profissão e prepara Sivuca para novos palcos.',a:'Baião no baixo',
 scenes:[
 ['Uma cidade maior','Aos 15 anos, Severino deixa Itabaiana e segue para Recife. Em 1945, participa do programa de calouros Divertimentos Guararapes, na Rádio Clube de Pernambuco.','Narrador','Na Rádio Clube de Pernambuco, ele começa a construir sua trajetória profissional.'],
 ['Um nome para os palcos','O maestro Nelson Ferreira considera o nome Severino Dias de Oliveira comprido para os palcos e sugere Sivuca. O apelido acompanha o músico pelo resto da carreira.','Voz dramatizada — colega de rádio','“O rádio abre uma porta. O estudo ajuda a atravessá-la.”'],
 ['Aprender e gravar','Em 1948, Sivuca estuda harmonia e orquestração com Guerra-Peixe e passa a trabalhar na Rádio Jornal do Commercio. Em 1950, grava com Humberto Teixeira repertório ligado ao baião; “Adeus, Maria Fulô” se tornaria uma de suas gravações marcantes.','Narrador','A sanfona agora viaja também pelas ondas do rádio e pelos discos.']
 ]},
-{c:'Rio de Janeiro',n:'Rio',y:'1955–1958',col:['#7a1f3d','#f2a65a'],t:'Em abril de 1955, Sivuca muda-se para o Rio de Janeiro e trabalha como artista contratado da Rádio e TV Tupi. A cidade amplia seu contato com a cena musical brasileira.',tip:'Toque a corrida de notas no tempo indicado.',g:'Corrida de notas: complete a sequência',ty:'run',lim:18,s:['k0','k1','k2','k3','k4','k5','k6','k7','k6','k5','k4','k3','k2','k1','k0','k2','k4','k6','k7','k5','k3','k1','k0','k4'],o:'A experiência no rádio e na televisão amplia o alcance de sua música e abre caminho para apresentações internacionais.',a:'Dedos velozes',
+{c:'Rio de Janeiro',n:'Rio',y:'1955–1958',col:['#7a1f3d','#f2a65a'],t:'Em abril de 1955, Sivuca muda-se para o Rio de Janeiro e trabalha como artista contratado da Rádio e TV Tupi. A cidade amplia seu contato com a cena musical brasileira.',tip:'Toque a corrida de notas no tempo indicado.',g:'Corrida de notas: complete a sequência',ty:'run',lim:18,s:['k0','k1','k2','k3','k4','k5','k4','k3','k2','k1','k0','k1','k3','k5','k4','k2','k0','k2','k4','k5','k3','k1','k0','k3'],o:'A experiência no rádio e na televisão amplia o alcance de sua música e abre caminho para apresentações internacionais.',a:'Dedos velozes',
 scenes:[
 ['Chegada ao Rio','Abril de 1955. Sivuca chega ao Rio de Janeiro, um dos grandes centros de produção cultural do país. A mudança marca uma nova etapa de sua carreira.','Narrador','A cidade oferece estúdios, emissoras e encontros com músicos de diferentes trajetórias.'],
 ['Rádio e televisão','Durante cerca de três anos, Sivuca trabalha como artista contratado da Rádio e TV Tupi. O público passa a conhecer melhor seu trabalho.','Voz dramatizada — produtor','“O programa está prestes a começar. Prepare a sanfona.”'],
@@ -284,15 +314,15 @@ scenes:[
 ['Paris','No ano seguinte, Sivuca segue para Paris e permanece na cidade por quatro anos. A capital francesa reúne artistas, estilos e públicos variados.','Voz dramatizada — músico','“Escute primeiro. Depois descubra como sua própria música conversa com o que encontrou.”'],
 ['Uma linguagem em expansão','A vivência fora do Brasil amplia os horizontes do instrumentista e arranjador. Sua trajetória passa a conectar experiências brasileiras e internacionais.','Narrador','A próxima etapa o levará aos Estados Unidos.']
 ]},
-{c:'Nova York',n:'N. York',y:'1964–1975',col:['#0b1d3a','#e76f51'],t:'Em 1964, Sivuca muda-se para Nova York. Atua como diretor musical em gravações da cantora sul-africana Miriam Makeba, excursiona por diferentes países e amplia sua atuação como arranjador e compositor, inclusive em projetos para cinema.',tip:'Alterne uma tecla branca de melodia e um botão vermelho de baixo. Cada alternância completa parte da barra.',g:'Improviso: alterne melodia e baixos até completar 100%',ty:'jam',o:'Depois de anos de trabalho internacional, Sivuca retorna ao Brasil em 1975.',a:'Improvisador',
+{c:'Nova York',n:'N. York',y:'1964–1975',col:['#0b1d3a','#e76f51'],t:'Em 1964, Sivuca muda-se para Nova York. Atua como diretor musical em gravações da cantora sul-africana Miriam Makeba, excursiona por diferentes países e amplia sua atuação como arranjador e compositor, inclusive em projetos para cinema.',tip:'Alterne uma nota grave (Q W E) e uma aguda (A S D). Cada alternância completa parte da barra.',g:'Improviso: alterne notas graves e agudas até completar 100%',ty:'jam',o:'Depois de anos de trabalho internacional, Sivuca retorna ao Brasil em 1975.',a:'Improvisador',
 scenes:[
 ['Uma nova cidade','Em 1964, Sivuca muda-se para Nova York. A cidade reúne músicos de muitas origens e oferece novos caminhos de trabalho.','Narrador','A sanfona segue com ele, mas sua atuação musical vai além de um único instrumento ou estilo.'],
 ['Miriam Makeba','Sivuca trabalha com a cantora Miriam Makeba, participando de gravações e atividades musicais. A colaboração o conecta a uma carreira internacional intensa.','Voz dramatizada — músico da equipe','“A música precisa conversar com quem está ouvindo, mesmo quando todos vêm de lugares diferentes.”'],
 ['Música sem fronteiras','Ao longo desses anos, Sivuca excursiona pelo mundo, grava em países como Suécia e Japão e participa de projetos variados, levando a sanfona a contextos musicais diferentes.','Narrador','Em 1975, ele retorna ao Brasil com uma bagagem artística construída em muitos lugares.']
 ]},
-{c:'Brasil',n:'Brasil',y:'1975–2003',col:['#174b3c','#e0a84f'],t:'De volta ao Brasil em meados da década de 1970, Sivuca inicia uma fase intensa de criação e parcerias. Com a compositora Glória Gadelha, constrói uma colaboração marcante que inclui “Feira de Mangaio”. Também compõe “João e Maria” com Chico Buarque.',tip:'Alterne uma tecla branca de melodia e um botão vermelho de baixo. Cada alternância completa parte da barra.',g:'Improviso: alterne melodia e baixos até completar 100%',ty:'jam',o:'A carreira continua em movimento, unindo repertório popular, arranjos e novas experiências.',a:'Música de encontro',
+{c:'Brasil',n:'Brasil',y:'1975–2003',col:['#174b3c','#e0a84f'],t:'De volta ao Brasil em meados da década de 1970, Sivuca inicia uma fase intensa de criação e parcerias. Com a compositora Glória Gadelha, constrói uma colaboração marcante que inclui “Feira de Mangaio”. Também compõe “João e Maria” com Chico Buarque.',tip:'Alterne uma nota grave (Q W E) e uma aguda (A S D). Cada alternância completa parte da barra.',g:'Improviso: alterne notas graves e agudas até completar 100%',ty:'jam',o:'A carreira continua em movimento, unindo repertório popular, arranjos e novas experiências.',a:'Música de encontro',
 scenes:[
-['O retorno','Em 1975, depois de cerca de doze anos nos Estados Unidos, Sivuca retorna ao Brasil. Ele volta com experiência internacional e vontade de continuar divulgando a música brasileira.','Narrador','O retorno não é um ponto final. É o começo de uma nova fase de criação e colaboração.'],
+['O retorno','Em 1975, depois de cerca de onze anos nos Estados Unidos, Sivuca retorna ao Brasil. Ele volta com experiência internacional e vontade de continuar divulgando a música brasileira.','Narrador','O retorno não é um ponto final. É o começo de uma nova fase de criação e colaboração.'],
 ['Glória Gadelha','Sivuca desenvolve uma parceria artística importante com a compositora Glória Gadelha. Juntos, criam músicas que se tornam parte do repertório brasileiro.','Voz dramatizada — parceira musical','“Uma ideia pode começar pequena e crescer quando duas pessoas criam juntas.”'],
 ['Feira de Mangaio','“Feira de Mangaio”, parceria com Glória Gadelha, torna-se uma de suas obras mais conhecidas. Sivuca também compõe “João e Maria” com Chico Buarque e mantém outras colaborações.','Narrador','Sua música continua dialogando com a tradição e com novas sonoridades.']
 ]},
@@ -306,7 +336,7 @@ scenes:[
 let P={i:0},held={},bx=.5,bt=.5,pb=.5,pr=0,drag=0,keys={},parts=[],gt=0;
 const scoreEl=$('#score'),bestEl=$('#best'),stageEl=$('#stage');
 function minimumScore(l){
- if(P.bossMode)return Math.ceil((P.bossSequence||[]).length*105);
+ if(P.bossMode)return Math.ceil((P.bossSequence||[]).length*115);
  if(l.ty==='seq'||l.ty==='run')return Math.ceil((l.s||[]).length*(145+(P.i||0)*3));
  if(l.ty==='jam')return 200;
  if(l.ty==='swell')return 600;
@@ -317,7 +347,7 @@ function refreshHud(){
   const comboEl=$('#combo');if(comboEl)comboEl.textContent='Combo ×'+(P.combo||0);
   const best=(save.best&&save.best[P.i])||0;
   bestEl.textContent='Recorde: '+(best?best:'—');
-  stageEl.textContent='FASE '+(P.i+1)+' / '+LV.length+' · '+LV[P.i].n.toUpperCase();
+  stageEl.textContent=P.stageLabel||('FASE '+(P.i+1)+' / '+LV.length+' · '+LV[P.i].n.toUpperCase());
   const goal=minimumScore(LV[P.i]),score=P.score||0,ratio=goal?Math.min(100,Math.round(score/goal*100)):100;
   const goalText=$('#goaltext'),fill=$('#goalfill'),percent=$('#goalpercent');
   if(goalText)goalText.textContent='META '+goal+' PONTOS';
@@ -334,14 +364,19 @@ function init(){
  compressor.threshold.value=-20;compressor.knee.value=18;compressor.ratio.value=3;
  compressor.attack.value=.008;compressor.release.value=.18;
  pressureGain.connect(master);master.connect(compressor);compressor.connect(ac.destination);
+ // reverb curto (sala de forró): dá corpo e some a sensação de som "seco"
+ const rl=Math.floor(ac.sampleRate*1.7),imp=ac.createBuffer(2,rl,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=imp.getChannelData(c);for(let i=0;i<rl;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,2.8)}
+ const conv=ac.createConvolver();conv.buffer=imp;const wet=ac.createGain();wet.gain.value=.2;
+ pressureGain.connect(wet);wet.connect(conv);conv.connect(master);
 }
 function voice(fs,bass){
  const t=ac.currentTime,g=ac.createGain(),pan=ac.createStereoPanner();
- const filter=ac.createBiquadFilter();filter.type='lowpass';filter.frequency.value=bass?1250:3600;filter.Q.value=.55;
+ const filter=ac.createBiquadFilter();filter.type='lowpass';filter.frequency.value=bass?1250:3000;filter.Q.value=.55;
  g.gain.setValueAtTime(.0001,t);
  g.gain.exponentialRampToValueAtTime(bass?.19:.145,t+.045);
- g.connect(filter);filter.connect(pan);pan.pan.value=bass?-.08:((Math.random()-.5)*.18);pan.connect(pressureGain);
- const os=[],partials=bass?[[1,'triangle',.72],[2,'sine',.2],[3,'sine',.08]]:[[1,'sawtooth',.42],[1.002,'triangle',.25],[2,'sine',.17],[3,'sine',.09],[4,'sine',.045]];
+ g.connect(filter);const body=ac.createBiquadFilter();body.type='peaking';body.frequency.value=bass?420:1150;body.gain.value=5;body.Q.value=1.1;filter.connect(body);body.connect(pan);pan.pan.value=bass?-.08:((Math.random()-.5)*.18);pan.connect(pressureGain);
+ const os=[],partials=bass?[[1,'triangle',.72],[2,'sine',.2],[3,'sine',.08]]:[[1,'sawtooth',.30],[1.0035,'sawtooth',.22],[.9965,'square',.10],[2,'sine',.12],[3,'sine',.07],[4,'sine',.035]];
  fs.forEach(f=>partials.forEach(([ratio,type,amp])=>{
   const o=ac.createOscillator(),og=ac.createGain();
   o.type=type;o.frequency.value=f*ratio;o.detune.value=(Math.random()-.5)*(bass?2.5:5);
@@ -354,7 +389,7 @@ function voice(fs,bass){
   const now=ac.currentTime;g.gain.cancelScheduledValues(now);g.gain.setTargetAtTime(.0001,now,.075);
   os.forEach(o=>{try{o.stop(now+.35)}catch(e){}});
   try{lfo.stop(now+.35)}catch(e){}
-  setTimeout(()=>{try{g.disconnect();filter.disconnect();pan.disconnect()}catch(e){}},500);
+  setTimeout(()=>{try{g.disconnect();filter.disconnect();body.disconnect();pan.disconnect()}catch(e){}},500);
  };
 }
 function pluck(f,d=.32,level=.055){
@@ -371,34 +406,41 @@ function drum(kind){
 }
 function backing(on){
  clearInterval(backTimer);backTimer=null;if(!on||!ac)return;
- let step=0;const bpm=104,beat=60000/bpm/4;
- const progression=[[196,247,294],[174.6,220,261.6],[146.8,185,220],[164.8,207.7,246.9]];
+ let step=0;const bpm=100,beat=60000/bpm/4;
+ // Sol – Dó – Ré – Sol (a escala das suas 6 teclas); [raiz, 3ª, 5ª]
+ const progression=[[196,247,294],[261.6,329.6,392],[293.7,185,220],[196,247,294]];
  backTimer=setInterval(()=>{
   if(!ac||ac.state!=='running')return;
-  const bar=Math.floor(step/16)%progression.length,ch=progression[bar],s=step%16;
-  if(s%4===0){drum('kick');pluck(ch[0]/2,.48,.075);}
-  if(s===4||s===12)drum('snare');
+  const bar=Math.floor(step/16)%progression.length,ch=progression[bar],s=step%16,c=s%8;
+  // zabumba: levada de baião (graves em 0 e 3, aro em 4 e 6)
+  if(c===0){drum('kick');pluck(ch[0]/2,.5,.085);}
+  if(c===3){drum('kick');pluck(ch[2]/2,.4,.06);}
+  if(c===4||c===6)drum('snare');
+  // triângulo contínuo, com acento no início de cada tempo
   if(s%2===0)drum('hat');
-  if(s===2||s===6||s===10||s===14){pluck(ch[1],.23,.032);pluck(ch[2],.25,.026);}
-  if(s===8)pluck(ch[0],.34,.045);
+  if(c===0||c===3||c===4)pluck(2093,.09,.012);
+  // acordes curtos, como o resposta da sanfona
+  if(c===5||c===7){pluck(ch[1],.26,.03);pluck(ch[2],.28,.026);}
   step++;
  },beat);
 }
-function rhythmConfig(){const i=P.i||0;return {beat:Math.max(.48,.72-i*.04),perfect:.16,good:.30,ok:.48}}
+function rhythmConfig(){if(P.bossMode)return {beat:.48,perfect:.12,good:.23,ok:.38}; // boss: ritmo acelerado e pouca margem
+ const i=P.i||0;return {beat:Math.max(.48,.72-i*.04),perfect:.16,good:.30,ok:.48}}
 function rhythmTiming(){const c=rhythmConfig(),target=(P.rhythmStart||gt+2.2)+(P.step||0)*c.beat,offset=gt-target,abs=Math.abs(offset);return {target,offset,abs,grade:abs<=c.perfect?'PERFEITO':abs<=c.good?'BOM':abs<=c.ok?'OK':'FORA DO TEMPO'}}
 function down(id){
  init();if(held[id])return;
+ if(P.paused)return; // sem tocar notas durante a pausa
  const b=id[0]==='k',n=+id.slice(1);
  // O fole precisa de ar para sustentar a execução: bombear antes e durante a música.
  if(P.play&&!P.done&&['jam','seq','run'].includes(P.ty)&&pr<.08){
-  msg('Falta ar no fole! Arraste para a esquerda e para a direita para bombear, depois toque a próxima nota.');
+  msg('Falta ar no fole! Segure ESPAÇO (ou arraste / use ← →) e toque a próxima nota.');
   return;
  }
- held[id]=voice(b?[KF[n]]:BF[n],!b);
- if(P.play&&!P.done&&['jam','seq','run'].includes(P.ty))pr=Math.max(0,pr-.018);
+ held[id]=voice([KF[n]],false);
+ if(P.play&&!P.done&&['jam','seq','run'].includes(P.ty))pr=Math.max(0,pr-.01);
  const el=$('#'+id);el&&el.classList.add('on');
  if(P.ty==='jam'&&P.play&&!P.done){
-  const type=b?'melodia':'baixo';
+  const type=n<3?'grave':'agudo';
   if(P.last!==id){
    if(P.jamLastType===null||P.jamLastType!==type){
     P.en=Math.min(100,(P.en||0)+12.5);
@@ -406,10 +448,10 @@ function down(id){
     P.combo=(P.combo||0)+1;
     P.score=(P.score||0)+25+Math.min(75,P.combo*3);
     refreshHud();
-    msg(P.en>=100?'Improviso completo!':`Boa! Improviso ${Math.round(P.en)}% · agora alterne ${type==='melodia'?'um baixo':'uma nota de melodia'}.`);
+    msg(P.en>=100?'Improviso completo!':`Boa! Improviso ${Math.round(P.en)}% · agora toque uma nota ${type==='grave'?'aguda (A S D)':'grave (Q W E)'}.`);
     checkpoint();
    }else{
-    msg(`Agora toque ${type==='melodia'?'um baixo (tecla vermelha)':'uma nota de melodia (tecla branca)'} para continuar o improviso.`);
+    msg(`Agora toque uma nota ${type==='grave'?'aguda (A S D)':'grave (Q W E)'} para continuar o improviso.`);
    }
    P.last=id;
   }
@@ -442,19 +484,48 @@ function down(id){
  }
 }
 function up(id){if(held[id]){held[id]();delete held[id]}if(P.last===id)P.last=null;if(P.lastWrong===id)P.lastWrong=null;const e=$('#'+id);e&&e.classList.remove('on')}
-function mk(id,c,l){const b=document.createElement('button');b.id=id;b.className=c;b.textContent=l;b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}down(id)};['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(v=>b['on'+v]=()=>up(id));$(id[0]=='b'?'#bs':'#ks').appendChild(b)}
-BN.forEach((n,i)=>mk('b'+i,'b',n+' · '+BL[i].toUpperCase()));KF.forEach((f,i)=>mk('k'+i,'k',KL[i].toUpperCase()));
-addEventListener('keydown',e=>{if(e.repeat)return;const k=e.key.toLowerCase();keys[k]=1;if(k.length==1){if(KL.includes(k))down('k'+KL.indexOf(k));else if(BL.includes(k))down('b'+BL.indexOf(k))}});
-addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=0;if(k.length==1){if(KL.includes(k))up('k'+KL.indexOf(k));if(BL.includes(k))up('b'+BL.indexOf(k))}});
+function releaseAll(){Object.keys(held).forEach(up)}
+function mk(id,c,l){const b=document.createElement('button');b.id=id;b.className=c;b.textContent=l;b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}down(id)};['pointerup','pointerleave','pointercancel','lostpointercapture'].forEach(v=>b['on'+v]=()=>up(id));$('#ks').appendChild(b)}
+KF.forEach((f,i)=>mk('k'+i,'k',KL[i].toUpperCase()));
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ let k=e.key.toLowerCase();if(k===';')k='ç'; // ';' do teclado US vale como Ç
+ if(k==='arrowleft'||k==='arrowright'||k==='arrowup'||k==='arrowdown'||k===' ')e.preventDefault(); // evita rolar a página
+ if(e.repeat)return;
+ keys[k]=1;
+ if(k.length==1){if(KL.includes(k))down('k'+KL.indexOf(k))}
+});
+addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k===';')k='ç';if(k===' ')e.preventDefault();keys[k]=0;if(k.length==1){if(KL.includes(k))up('k'+KL.indexOf(k))}});
+// Ao perder o foco da janela, solta todas as teclas para não ficarem "presas".
+addEventListener('blur',()=>{keys={};drag=0;releaseAll()});
 function mv(e){const r=cv.getBoundingClientRect();bt=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));}
-cv.onpointerdown=e=>{init();drag=1;cv.setPointerCapture(e.pointerId);mv(e);msg('Bombeie o fole: mova o dedo para a esquerda e para a direita para manter a pressão do ar.');};cv.onpointermove=e=>drag&&mv(e);cv.onpointerup=cv.onpointercancel=()=>{drag=0;};
+cv.onpointerdown=e=>{init();drag=1;cv.setPointerCapture(e.pointerId);mv(e);if(!P.play||pr<.08)msg('Bombeie o fole: mova o dedo para a esquerda e para a direita para manter a pressão do ar.');};cv.onpointermove=e=>drag&&mv(e);cv.onpointerup=cv.onpointercancel=()=>{drag=0;};
 function card(h,b,fn){ui.innerHTML=`<div class=card>${h}<button class=go id=ok>${b}</button></div>`;ui.style.display='flex';$('#ok').onclick=()=>{ui.style.display='none';fn()}}
 const msg=s=>$('#msg').textContent=s;
 function flash(){const f=$('#fl');f.style.animation='none';void f.offsetWidth;f.style.animation='fl .8s'}
-function chips(){$('#map').innerHTML='';LV.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l.n;b.className=i==P.i?'cur':i<save.d?'done':i>save.d?'lock':'';b.onclick=()=>{if(i<=save.d)arrive(i)};$('#map').appendChild(b)})}
+function chips(){
+ const m=$('#map');m.innerHTML='';m.style.gridTemplateColumns=adminOn?'repeat(8,minmax(0,1fr))':'';
+ LV.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l.n;
+  b.className=(i==P.i&&!P.bossMode)?'cur':i<save.d?'done':(i>save.d&&!adminOn)?'lock':'';
+  b.onclick=()=>{if(adminOn)adminJump(i);else if(i<=save.d)arrive(i)};m.appendChild(b)});
+ if(adminOn){const b=document.createElement('button');b.textContent='👑 BOSS';b.className=P.bossMode?'cur':'';b.onclick=adminBoss;m.appendChild(b)}
+}
 function checkpoint(){
- if(!P.play||P.done)return;
+ if(!P.play||P.done||P.bossMode)return; // o boss é um bônus: não gera ponto de retomada
  save.current={i:P.i,step:P.step||0,t:P.t||0,hold:P.hold||0,en:P.en||0,jamLastType:P.jamLastType??null,score:P.score||0,combo:P.combo||0,miss:P.miss||0,perfect:P.perfect||0,hits:P.hits||0,totalTiming:P.totalTiming||0,rhythmStart:P.rhythmStart||0,choice:P.choice,choiceBonus:P.choiceBonus||0,choiceText:P.choiceText||'',ty:P.ty};sv();
+}
+// Pausa automática ao abrir Diário / Sobre durante um desafio.
+function overlayPause(){
+ if(P.play&&!P.done&&!P.paused){
+  P.paused=1;P.autoPaused=1;releaseAll();backing(0);
+  $('#pause').textContent='▶ Retomar';msg('JOGO PAUSADO · seu progresso está preservado.');
+ }
+}
+function overlayResume(){
+ if(P.autoPaused){
+  P.autoPaused=0;
+  if(P.paused&&P.play&&!P.done){P.paused=0;init();backing(1);$('#pause').textContent='Ⅱ Pausar';msg('De volta ao ritmo!');}
+ }
 }
 function startChallenge(){
  const l=LV[P.i];P.play=1;P.paused=0;$('#pause').disabled=false;$('#pause').textContent='Ⅱ Pausar';P.rhythmStart=gt+2.2;init();backing(1);msg(l.g+' · acompanhe as notas que descem e toque na linha de execução');checkpoint();
@@ -471,20 +542,39 @@ function storyScene(i,j){
  ui.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{P.choice=+b.dataset.choice;P.choiceText=choices[P.choice][1];b.parentElement.querySelectorAll('[data-choice]').forEach(x=>{x.classList.toggle('selected',x===b);x.style.opacity=x===b?'1':'.55'});});
  $('#next').onclick=()=>{if(j===0&&P.choice===null){msg('Escolha como você quer acompanhar este capítulo.');return;}if(j<l.scenes.length-1)storyScene(i,j+1);else{ui.style.display='none';P.choiceBonus=P.choice===0?50:100;P.choiceNote=P.choiceText;startChallenge();}};
 }
-function travelTo(i){const el=$('#travel'),from=LV[P.i].c,to=LV[i].c;el.innerHTML='<span class="travel-cloud" style="top:18%;left:8%">☁</span><span class="travel-cloud" style="top:35%;left:65%;animation-delay:-3s">☁</span><div class="travel-copy"><small>PRÓXIMA PARADA</small><h2>'+from+' → '+to+'</h2><p>Uma nova etapa da jornada musical de Sivuca</p><div class="travel-route"><span class="travel-plane">✈</span></div><small>PREPARE-SE PARA O PRÓXIMO RITMO</small></div>';el.classList.add('show');setTimeout(()=>{el.classList.remove('show');el.innerHTML='';arrive(i)},2350)}
-function openAdmin(){
- if(P.play){P.play=0;P.paused=0;$('#pause').disabled=true;backing(0);}
- ui.style.display='flex';
- ui.innerHTML=`<div class="card"><div class="eyebrow">ACESSO ADMINISTRATIVO</div><h2>Selecionar fase</h2><p>Atalho de teste: escolha qualquer capítulo ou entre diretamente no Boss Fight. Isso não altera o progresso normal salvo.</p><div class="admin-grid">${LV.map((l,i)=>`<button class="go admin-stage" data-stage="${i}">FASE ${i+1} · ${l.n}</button>`).join('')}<button class="go" id="adminBoss">⚔ BOSS FIGHT</button></div><button class="go" id="adminClose">Voltar</button></div>`;
- ui.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{P.bossMode=false;arrive(Number(b.dataset.stage));});
- $('#adminBoss').onclick=()=>{P.bossMode=false;P.i=LV.length-1;launchBoss();};
- $('#adminClose').onclick=()=>{ui.style.display='none';};
-}
+function travelTo(i){const el=$('#travel'),from=LV[P.i].c,to=LV[i].c;el.innerHTML='<span class="travel-cloud" style="top:18%;left:8%">☁</span><span class="travel-cloud" style="top:35%;left:65%;animation-delay:-3s">☁</span><div class="travel-copy"><small>PRÓXIMA PARADA</small><h2>'+from+' → '+to+'</h2><p>Uma nova etapa da jornada musical de Sivuca</p><div class="travel-route"><span class="travel-plane">✈</span></div><small>PREPARE-SE PARA O PRÓXIMO RITMO</small></div>';el.classList.add('show');
+ const pl=el.querySelector('.travel-plane'),rt=el.querySelector('.travel-route');
+ if(pl&&rt&&pl.animate){const dx=Math.max(0,rt.offsetWidth-44),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pl.animate(calm?[{transform:'translate3d(0,0,0)'},{transform:'translate3d('+dx+'px,0,0)'}]:[{transform:'translate3d(0,18px,0) rotate(-8deg)'},{transform:'translate3d('+dx/2+'px,-28px,0) rotate(3deg)',offset:.5},{transform:'translate3d('+dx+'px,-4px,0) rotate(8deg)'}],{duration:2200,easing:'ease-in-out',fill:'forwards'});
+ }
+ setTimeout(()=>{el.classList.remove('show');el.innerHTML='';arrive(i)},2350)}
 function arrive(i){
+ releaseAll();
  P={i,step:0,t:0,hold:0,en:0,paused:0,last:null,jamLastType:null,bl:null,done:0,play:0,ty:LV[i].ty,score:0,choice:null,combo:0,miss:0,perfect:0,hits:0,totalTiming:0};
- const l=LV[i];backing(0);chips();flash();msg(l.g);refreshHud();storyScene(i,0);
+ const l=LV[i];backing(0);$('#pause').disabled=true;$('#pause').textContent='Ⅱ Pausar';chips();flash();msg(l.g);refreshHud();storyScene(i,0);
+}
+// ===== MODO ADMIN: saltar para qualquer fase e para o Boss Fight =====
+function setAdmin(v,quiet){
+ adminOn=!!v;save.admin=adminOn;sv();
+ const b=$('#admin');if(b){b.textContent=adminOn?'🔧 Admin: ON':'🔧 Admin';b.classList.toggle('adm-on',adminOn)}
+ chips();
+ if(!quiet)msg(adminOn?'🔧 Modo admin ativo: toque em qualquer fase do mapa (ou em 👑 BOSS) para saltar direto ao desafio.':'Modo admin desativado.');
+}
+function adminJump(i){
+ releaseAll();ui.style.display='none';init();
+ P={i,step:0,t:0,hold:0,en:0,paused:0,last:null,jamLastType:null,bl:null,done:0,play:0,ty:LV[i].ty,score:0,choice:0,choiceText:'',choiceBonus:0,combo:0,miss:0,perfect:0,hits:0,totalTiming:0};
+ backing(0);chips();flash();refreshHud();startChallenge();
+ msg('🔧 ADMIN · fase '+(i+1)+' · '+LV[i].c+' — '+LV[i].g);
+}
+function adminBoss(){
+ releaseAll();ui.style.display='none';init();
+ const i=LV.length-1;
+ P={i,step:0,t:0,hold:0,en:0,paused:0,last:null,jamLastType:null,bl:null,done:0,play:0,ty:'seq',score:0,choice:0,choiceText:'',choiceBonus:0,combo:0,miss:0,perfect:0,hits:0,totalTiming:0};
+ backing(0);$('#pause').disabled=true;chips();flash();refreshHud();
+ offerBoss(); // mostra a tela do desafio com a pixel art; o botão "ENFRENTAR O MESTRE" inicia o duelo
 }
 function showAbout(){
+ overlayPause();
  const facts=[
   ['Nascimento','26 de maio de 1930 · Itabaiana, Paraíba'],
   ['Primeira sanfona','13 de junho de 1939 · uma sanfona de dois baixos que chegou para seu irmão'],
@@ -493,41 +583,107 @@ function showAbout(){
   ['Obra','Acordeonista, compositor, arranjador, maestro e multi-instrumentista'],
   ['Último capítulo','Faleceu em João Pessoa, em 14 de dezembro de 2006']
  ];
- card(`<div class=eyebrow>O PROTAGONISTA</div><h2>Mestre Sivuca</h2><p>Severino Dias de Oliveira foi um músico paraibano cuja obra aproximou a música nordestina de muitos outros estilos e públicos. A sanfona foi seu instrumento mais conhecido, mas sua atuação também passou por arranjos, composição, piano, violão e orquestração.</p>${facts.map(f=>`<div class=fact><b>${f[0]}</b><br>${f[1]}</div>`).join('')}<p class=f>Texto biográfico baseado em registros da Fundação Joaquim Nabuco, UFPB e acervos musicais. As falas dramatizadas do jogo não são citações reais.</p>`,'Voltar',()=>{});
+ card(`<div class=eyebrow>O PROTAGONISTA</div><h2>Mestre Sivuca</h2><p>Severino Dias de Oliveira foi um músico paraibano cuja obra aproximou a música nordestina de muitos outros estilos e públicos. A sanfona foi seu instrumento mais conhecido, mas sua atuação também passou por arranjos, composição, piano, violão e orquestração.</p>${facts.map(f=>`<div class=fact><b>${f[0]}</b><br>${f[1]}</div>`).join('')}<p class=f>Texto biográfico baseado em registros da Fundação Joaquim Nabuco, UFPB e acervos musicais. As falas dramatizadas do jogo não são citações reais.</p>`,'Voltar',overlayResume);
 }
 function showJournal(){
+ overlayPause();
  const entries=LV.slice(0,save.d).map((l,i)=>`<p><b>${i+1}. ${l.c} · ${l.y}</b><br>${l.t}</p>`).join('');
- card(`<h2>Diário da jornada</h2>${entries||'<p>Complete um capítulo para registrar sua jornada.</p>'}<p class=f>As cenas e falas são dramatizações ficcionais, não declarações reais de Sivuca. A biografia foi baseada em registros da Fundação Joaquim Nabuco, UFPB, Rádio MEC e acervos musicais.</p>`,'Fechar',()=>{});
+ card(`<h2>Diário da jornada</h2>${entries||'<p>Complete um capítulo para registrar sua jornada.</p>'}<p class=f>As cenas e falas são dramatizações ficcionais, não declarações reais de Sivuca. A biografia foi baseada em registros da Fundação Joaquim Nabuco, UFPB, Rádio MEC e acervos musicais.</p>`,'Fechar',overlayResume);
 }
 function retryChallenge(){
- const l=LV[P.i];P.step=0;P.t=0;P.hold=0;P.en=0;P.jamLastType=null;P.combo=0;P.miss=0;P.perfect=0;P.hits=0;P.totalTiming=0;P.score=0;P.done=0;P.play=1;P.paused=0;P.rhythmStart=gt+2.2;P.judgement='';P.choiceBonus=0;
+ const l=LV[P.i];P.step=0;P.t=0;P.hold=0;P.en=0;P.jamLastType=null;P.combo=0;P.miss=0;P.perfect=0;P.hits=0;P.totalTiming=0;P.score=0;P.done=0;P.play=1;P.paused=0;P.autoPaused=0;P.rhythmStart=gt+2.2;P.judgement='';
+ releaseAll();
  $('#ui').style.display='none';$('#pause').disabled=false;$('#pause').textContent='Ⅱ Pausar';init();backing(1);refreshHud();checkpoint();msg('Nova tentativa! Alcance a pontuação mínima para avançar.');
 }
-function win(){if(P.done)return;const i=P.i,l=LV[i],required=minimumScore(l),earned=P.score||0;
- if(P.bossMode&&earned<required){P.done=1;P.play=0;$('#pause').disabled=true;backing(0);card(`<div class=eyebrow>BOSS FIGHT · TENTE DE NOVO</div><h2>O mestre ainda está no palco!</h2><p>Você fez ${earned} pontos. Precisa de ${required} para conquistar o botton. Acerte mais notas e mantenha o combo.</p>`,'RECOMEÇAR O DUELO',retryChallenge);return;}
- if(P.bossMode){P.done=1;P.play=0;$('#pause').disabled=true;backing(0);save.bossBadge=true;sv();card(`<div class=eyebrow>VITÓRIA · DESAFIO CONCLUÍDO</div><h2>Você venceu o Mestre Sivuca!</h2><p>Você conquistou o botton especial de FOLE.</p><div class=statline><div class=stat><b>🏅</b><span>BOTTON</span></div><div class=stat><b>${P.hits||0}</b><span>NOTAS ACERTADAS</span></div></div><p class=f>Uma homenagem divertida ao legado musical de Sivuca.</p>`,'Voltar ao legado',()=>{P.bossMode=false;P.play=0;P.done=1;stageEl.textContent='DESAFIO BOSS CONCLUÍDO';msg('Botton conquistado!');});return;}
+function showFinal(){
+ card(`<h2>O legado continua</h2><p>Você acompanhou sete capítulos da vida de Mestre Sivuca: da primeira sanfona em Itabaiana às experiências internacionais, às parcerias e ao diálogo entre a música popular e a orquestra.</p><p>🏅 ${save.ach.join(' · ')}</p><p>“Feira de Mangaio”, criada com Glória Gadelha, e tantas outras obras continuam aproximando pessoas da música brasileira.</p><p class=f>As cenas e falas deste jogo são dramatizações ficcionais. Os acontecimentos biográficos seguem fontes históricas. A sanfona e as bases são sintetizadas e originais.</p>`,'Abrir diário',()=>{P.play=0;P.stageLabel='JORNADA CONCLUÍDA';refreshHud();msg('Jornada concluída · Diário disponível');showJournal()});
+}
+function fanfare(){if(!ac)return;[392,494,587,784,988].forEach((f,i)=>setTimeout(()=>pluck(f,.55,.07),i*120))}
+function win(){if(P.done)return;const i=P.i,l=LV[i],required=minimumScore(l),earned=P.score||0;if(earned>=required)try{fanfare()}catch(e){}
+ if(P.bossMode&&earned<required){P.done=1;P.play=0;releaseAll();$('#pause').disabled=true;backing(0);card(`<div class=eyebrow>BOSS FIGHT · TENTE DE NOVO</div><h2>O mestre ainda está no palco!</h2><p>Você fez ${earned} pontos. Precisa de ${required} para conquistar o botton. Acerte mais notas e mantenha o combo.</p>`,'RECOMEÇAR O DUELO',retryChallenge);return;}
+ if(P.bossMode){P.done=1;P.play=0;releaseAll();$('#pause').disabled=true;backing(0);save.bossBadge=true;save.current=null;sv();card(`<div class=eyebrow>VITÓRIA · DESAFIO CONCLUÍDO</div><h2>Você venceu o Mestre Sivuca!</h2><p>Você conquistou o botton especial de FOLE.</p><div class=statline><div class=stat><b>🏅</b><span>BOTTON</span></div><div class=stat><b>${P.hits||0}</b><span>NOTAS ACERTADAS</span></div></div><p class=f>Uma homenagem divertida ao legado musical de Sivuca.</p>`,'Voltar ao legado',()=>{P.bossMode=false;P.play=0;P.done=1;P.stageLabel='DESAFIO BOSS CONCLUÍDO';refreshHud();msg('Botton conquistado!');showFinal();});return;}
   if(earned<required){
-  P.done=1;P.play=0;$('#pause').disabled=true;backing(0);save.current=null;sv();
+  P.done=1;P.play=0;releaseAll();$('#pause').disabled=true;backing(0);save.current=null;sv();
   card(`<div class=eyebrow>DESAFIO NÃO CONCLUÍDO</div><h2>Quase lá!</h2><p>Você terminou a execução, mas ainda precisa alcançar a pontuação mínima para seguir para a próxima cidade.</p><div class=pass-panel><div><b>${earned}</b><small>SUA PONTUAÇÃO</small></div><div><b>${required}</b><small>MÍNIMO</small></div><div><b>${Math.max(0,required-earned)}</b><small>FALTARAM</small></div></div><div class=retry-note>Experimente acertar mais notas no tempo certo e manter seu combo. A fase não será liberada até atingir a meta.</div>`,'Tentar novamente',retryChallenge);
   return;
  }
- P.done=1;$('#pause').disabled=true;backing(0);
+ P.done=1;releaseAll();$('#pause').disabled=true;backing(0);
   const bonus=Math.max(0,Math.round((l.ty==='run'?Math.max(0,l.lim-P.t):0)*35));
   P.score=(P.score||0)+bonus+(P.choiceBonus||0);
   save.best=save.best||{};save.best[i]=Math.max(save.best[i]||0,P.score);if(!save.ach.includes(l.a))save.ach.push(l.a);save.d=Math.max(save.d,i+1);save.choices=save.choices||[];save.choices[i]=P.choiceText||'';save.current=null;sv();chips();refreshHud();
-setTimeout(()=>{if(i===LV.length-1)offerBoss();else if(i<LV.length-1)card(`<h2>Capítulo concluído!</h2><div class="statline"><div class="stat"><b>${P.score}</b><span>pontos</span></div><div class="stat"><b>${P.perfect||0}</b><span>notas certas</span></div><div class="stat"><b>🏅</b><span>${l.a}</span></div></div><p>${l.o}</p><p class=f>${P.choiceNote||''}</p>`,'Embarcar para '+LV[i+1].c,()=>travelTo(i+1));
-else card(`<h2>O legado continua</h2><p>Você acompanhou sete capítulos da vida de Mestre Sivuca: da primeira sanfona em Itabaiana às experiências internacionais, às parcerias e ao diálogo entre a música popular e a orquestra.</p><p>🏅 ${save.ach.join(' · ')}</p><p>“Feira de Mangaio”, criada com Glória Gadelha, e tantas outras obras continuam aproximando pessoas da música brasileira.</p><p class=f>As cenas e falas deste jogo são dramatizações ficcionais. Os acontecimentos biográficos seguem fontes históricas. A sanfona e as bases são sintetizadas e originais.</p>`,'Abrir diário',()=>{P.play=0;msg('Jornada concluída · Diário disponível');stageEl.textContent='JORNADA CONCLUÍDA';showJournal()})},700)}
+setTimeout(()=>{if(i===LV.length-1)offerBoss();else card(`<h2>Capítulo concluído!</h2><div class="statline"><div class="stat"><b>${P.score}</b><span>pontos</span></div><div class="stat"><b>${P.perfect||0}</b><span>perfeitas</span></div><div class="stat"><b>🏅</b><span>${l.a}</span></div></div><p>${l.o}</p><p class=f>${P.choiceNote||''}</p>`,'Embarcar para '+LV[i+1].c,()=>travelTo(i+1))},700)}
+
+// ===== Surgimento do Boss (Web Animations: não são zeradas pela regra global de "reduzir movimento") =====
+function bossSting(){if(!ac)return;try{pluck(98,1,.13);setTimeout(()=>pluck(73.4,1.2,.15),200);setTimeout(()=>{pluck(392,.7,.09);pluck(466,.7,.08);pluck(587,.7,.07)},620)}catch(e){}}
+function bossEntrance(){
+ const card=ui.querySelector('.card'),img=ui.querySelector('img'),ttl=ui.querySelector('h1');
+ if(!card||!card.animate)return;
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ card.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
+ if(img)img.animate(calm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'scale(1.35) translateY(-18px)',filter:'brightness(3)'},{opacity:1,transform:'scale(1)',filter:'brightness(1)'}],{duration:650,delay:150,easing:'cubic-bezier(.2,.9,.2,1)',fill:'backwards'});
+ if(ttl){
+  ttl.animate(calm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'scale(1.9)',letterSpacing:'18px'},{opacity:1,transform:'scale(1)',letterSpacing:'4px'}],{duration:450,delay:650,easing:'cubic-bezier(.2,.9,.2,1)',fill:'backwards'});
+  if(!calm){
+   card.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(6px)'},{transform:'translateX(-4px)'},{transform:'translateX(2px)'},{transform:'translateX(0)'}],{duration:340,delay:1050});
+   card.animate([{boxShadow:'0 0 70px 14px #f6ce7acc'}],{duration:340,delay:1050,iterations:2,direction:'alternate'});
+  }
+ }
+ setTimeout(bossSting,650);
+}
+function bossIntro(done){
+ const host=document.getElementById('a'),imgEl=ui.querySelector('img'),src=imgEl?imgEl.src:'';
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!host||!host.animate){done();return}
+ const ov=document.createElement('div');
+ ov.setAttribute('role','status');ov.setAttribute('aria-label','O Mestre Sivuca aparece no palco');
+ ov.style.cssText='position:absolute;inset:0;z-index:9;background:radial-gradient(ellipse at 50% 40%,#2c2112,#05070d 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;overflow:hidden;cursor:pointer;padding:24px';
+ ov.innerHTML='<div class="bi-top" style="position:absolute;left:0;right:0;top:0;height:12%;background:#000"></div><div class="bi-bot" style="position:absolute;left:0;right:0;bottom:0;height:12%;background:#000"></div>'
+  +'<small class="bi-eye" style="letter-spacing:6px;color:#e9c17b;font-weight:800;font-size:12px">ALGUÉM APARECEU NO PALCO</small>'
+  +(src?'<img class="bi-img" alt="" src="'+src+'" style="width:min(86%,520px);height:auto;border-radius:12px;box-shadow:0 0 60px #f6ce7a55">':'')
+  +'<div class="bi-name" style="font:900 clamp(30px,8vw,64px) Fraunces,Georgia,serif;color:#fff2d4;letter-spacing:4px;text-shadow:0 4px 18px #000">MESTRE SIVUCA</div>'
+  +'<small class="bi-sub" style="letter-spacing:4px;color:#f6ce7a;font-weight:800;font-size:12px">PREPARE A SANFONA</small>';
+ host.appendChild(ov);
+ const q=c=>ov.querySelector(c);
+ ov.animate([{opacity:0},{opacity:1}],{duration:220,fill:'backwards'});
+ if(calm){
+  [q('.bi-eye'),q('.bi-img'),q('.bi-name'),q('.bi-sub')].forEach((el,i)=>el&&el.animate([{opacity:0},{opacity:1}],{duration:400,delay:150+i*120,fill:'backwards'}));
+ }else{
+  q('.bi-top').animate([{transform:'translateY(-100%)'},{transform:'none'}],{duration:320,easing:'ease-out',fill:'backwards'});
+  q('.bi-bot').animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:320,easing:'ease-out',fill:'backwards'});
+  q('.bi-eye').animate([{opacity:0,letterSpacing:'18px'},{opacity:1,letterSpacing:'6px'}],{duration:500,delay:150,fill:'backwards'});
+  const im=q('.bi-img');
+  if(im){
+   im.animate([{opacity:0,transform:'scale(.4)',filter:'brightness(3)'},{opacity:1,transform:'scale(1)',filter:'brightness(1)'}],{duration:600,delay:200,easing:'cubic-bezier(.2,.9,.2,1)',fill:'backwards'});
+   im.animate([{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:1300,delay:800,easing:'linear',fill:'forwards'});
+  }
+  q('.bi-name').animate([{opacity:0,transform:'scale(2.2)',letterSpacing:'30px'},{opacity:1,transform:'scale(1)',letterSpacing:'4px'}],{duration:520,delay:700,easing:'cubic-bezier(.2,.9,.2,1)',fill:'backwards'});
+  q('.bi-sub').animate([{opacity:0},{opacity:1}],{duration:400,delay:1200,fill:'backwards'});
+  ov.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(7px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:300,delay:700});
+ }
+ try{if(ac)pluck(65.4,1.3,.17)}catch(e){}
+ let ended=false;
+ const finish=()=>{if(ended)return;ended=true;const a=ov.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});const go=()=>{ov.remove();done()};a.onfinish=go;setTimeout(()=>{if(ov.isConnected)go()},400)};
+ ov.onclick=finish;
+ setTimeout(finish,calm?1500:2100);
+}
 function offerBoss(){
- card(`<div class=eyebrow>SEGREDO DESBLOQUEADO</div><h2>Você quer um desafio de verdade?</h2><p><b>Prêmio: um botton especial!</b></p><div style="display:flex;justify-content:center;padding:8px 0"><svg viewBox="0 0 240 112" width="100%" role="img" aria-label="Pixel art de Mestre Sivuca e jogador se enfrentando"><rect width="240" height="112" fill="#111a2c"/><path d="M0 88h240v24H0z" fill="#26344a"/><g shape-rendering="crispEdges"><rect x="32" y="25" width="30" height="30" fill="#d89a67"/><rect x="28" y="18" width="38" height="12" fill="#282039"/><rect x="25" y="29" width="10" height="7" fill="#282039"/><rect x="58" y="29" width="10" height="7" fill="#282039"/><rect x="38" y="38" width="5" height="5" fill="#182033"/><rect x="53" y="38" width="5" height="5" fill="#182033"/><rect x="35" y="55" width="25" height="25" fill="#4d8fbd"/><rect x="30" y="79" width="12" height="12" fill="#29324a"/><rect x="54" y="79" width="12" height="12" fill="#29324a"/><rect x="64" y="57" width="24" height="8" fill="#b7c5d6"/><rect x="84" y="50" width="8" height="25" fill="#b7c5d6"/><rect x="176" y="25" width="30" height="30" fill="#d69a70"/><rect x="172" y="17" width="38" height="13" fill="#f0d8b0"/><rect x="168" y="24" width="10" height="8" fill="#f0d8b0"/><rect x="204" y="24" width="10" height="8" fill="#f0d8b0"/><rect x="183" y="38" width="5" height="5" fill="#172033"/><rect x="197" y="38" width="5" height="5" fill="#172033"/><rect x="180" y="55" width="27" height="25" fill="#744a91"/><rect x="177" y="79" width="12" height="12" fill="#29324a"/><rect x="199" y="79" width="12" height="12" fill="#29324a"/><rect x="147" y="52" width="28" height="8" fill="#c78b45"/><rect x="145" y="60" width="8" height="19" fill="#c78b45"/><rect x="152" y="56" width="17" height="4" fill="#f5d58a"/><rect x="169" y="49" width="7" height="10" fill="#f5d58a"/><rect x="104" y="29" width="8" height="8" fill="#f6d16f"/><rect x="119" y="44" width="8" height="8" fill="#83d6cf"/><rect x="103" y="63" width="8" height="8" fill="#f08b78"/></g><text x="120" y="103" text-anchor="middle" fill="#ffe2a0" font-size="8" font-family="monospace">DUELO MUSICAL</text></svg></div><h1 style="letter-spacing:4px;color:#f6ce7a;text-align:center">BOSS FIGHT</h1><p class=f>Você contra o mestre da sanfona. Acerte a sequência para conquistar o botton.</p>`,'ENFRENTAR O MESTRE',launchBoss);
+ ui.innerHTML=`<div class=card><div class=eyebrow>SEGREDO DESBLOQUEADO</div><h2>Você quer um desafio de verdade?</h2><p><b>Prêmio: um botton especial!</b></p><div style="display:flex;justify-content:center;padding:8px 0"><img src="data:image/webp;base64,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" width="960" height="540" alt="Pixel art do duelo musical: jogador e Mestre Sivuca se enfrentando no palco, com sanfonas e barras de energia" style="width:100%;height:auto;display:block;border-radius:10px"></div><h1 style="letter-spacing:4px;color:#f6ce7a;text-align:center">BOSS FIGHT</h1><p class=f>Você contra o mestre da sanfona. 27 notas em ritmo moderado, com margem para errar um pouco. Acerte a sequência para conquistar o botton.</p><button class=go id=boss>ENFRENTAR O MESTRE</button><button class="go alt" id=skipboss>Ver o legado</button></div>`;
+ ui.style.display='flex';bossEntrance();
+ $('#boss').onclick=()=>{ui.style.display='none';bossIntro(()=>{launchBoss();chips()})};
+ $('#skipboss').onclick=()=>{ui.style.display='none';showFinal()};
 }
 function launchBoss(){
- const seq=['k0','b0','k2','b1','k4','b2','k6','b3','k7','b2','k5','b1','k3','b0','k1','b3'];
- P.bossMode=true;P.bossSequence=seq;P.ty='seq';P.step=0;P.score=0;P.combo=0;P.miss=0;P.hits=0;P.perfect=0;P.totalTiming=0;P.done=0;P.play=1;P.paused=0;P.rhythmStart=gt+2.5;P.judgement='';
- $('#ui').style.display='none';$('#pause').disabled=false;$('#pause').textContent='Ⅱ Pausar';stageEl.textContent='BOSS FIGHT';init();backing(1);refreshHud();msg('BOSS FIGHT! Acerte as notas e vença o duelo musical.');
+ const seq=['k0','k2','k1','k3','k2','k4','k3','k5','k4','k2','k5','k1','k3','k0','k2','k4','k1','k5','k3','k2','k4','k1','k2','k0','k3','k1','k0'];
+ releaseAll();
+ P.bossMode=true;P.bossSequence=seq;P.ty='seq';P.step=0;P.t=0;P.score=0;P.combo=0;P.miss=0;P.hits=0;P.perfect=0;P.totalTiming=0;P.done=0;P.play=1;P.paused=0;P.autoPaused=0;P.rhythmStart=gt+2.5;P.judgement='';P.stageLabel='BOSS FIGHT';
+ $('#ui').style.display='none';$('#pause').disabled=false;$('#pause').textContent='Ⅱ Pausar';init();backing(1);refreshHud();msg('BOSS FIGHT! Acerte as notas e vença o duelo musical.');
 }
 function logic(dt){if(!P.play||P.done||P.paused)return;const l=LV[P.i];
 if(l.ty==='seq'||l.ty==='run'){
- if(l.ty==='run'&&P.t){P.t+=dt;if(P.t>l.lim){P.step=0;P.t=0;P.combo=0;P.bl=null;P.rhythmStart=gt+2.2;msg('O tempo acabou. A sequência foi reiniciada; siga a tecla iluminada.');refreshHud();}}
+ if(l.ty==='run'&&!P.bossMode&&P.t){P.t+=dt;if(P.t>l.lim){
+  // Estourou o tempo: reinicia a sequência e zera a pontuação acumulada, para não somar entre tentativas.
+  P.step=0;P.t=0;P.combo=0;P.score=0;P.hits=0;P.perfect=0;P.miss=0;P.totalTiming=0;P.bl=null;P.rhythmStart=gt+2.2;
+  msg('O tempo acabou. A sequência e a pontuação foram reiniciadas; siga a tecla iluminada.');refreshHud();checkpoint();}}
  const seq=activeSequence(),target=(P.rhythmStart||gt+2.2)+(P.step||0)*rhythmConfig().beat;
  if(seq[P.step]&&gt>target+rhythmConfig().ok){
   P.step++;P.combo=0;P.miss=(P.miss||0)+1;P.judgement='NOTA PERDIDA';P.judgementColor='#ff9c88';P.judgementAt=gt;
@@ -541,9 +697,9 @@ else if(l.ty==='jam'){if(P.en>=100){P.score=(P.score||0)+500;refreshHud();win()}
 else if(Math.floor(gt*2)!==Math.floor((gt-dt)*2))checkpoint();}
 
 function activeSequence(){return P.bossMode?P.bossSequence:(LV[P.i].s||[])}
-function rhythmLane(id){return id[0]==='k'?Math.floor(+id.slice(1)/2):4+Math.floor(+id.slice(1)/2)}
+function rhythmLane(id){return Math.floor(+id.slice(1)/2)}
 function drawRhythmStage(l){
- const names=['MEL 1 · Q/W','MEL 2 · E/R','MEL 3 · A/S','MEL 4 · D/F','BAIXO · 1/2','BAIXO · 3/4'],colors=['#f6c86d','#83d6cf','#f08b78','#b99af4','#e6a36f','#8db6ef'],left=16,lw=61,top=53,bottom=211,hit=183,beat=rhythmConfig().beat,start=P.rhythmStart||gt+2.2,seq=activeSequence();
+ const names=[0,1,2].map(n=>'MEL '+(n+1)+' · '+KL[2*n].toUpperCase()+'/'+KL[2*n+1].toUpperCase()),colors=['#f6c86d','#83d6cf','#f08b78'],left=16,lw=122,top=53,bottom=211,hit=183,beat=rhythmConfig().beat,start=P.rhythmStart||gt+2.2,seq=activeSequence();
  // Cada cidade recebe uma silhueta própria, com luzes de palco.
  x.fillStyle='#080e1b';x.fillRect(0,0,W,H);
  const skylines=[
@@ -558,9 +714,9 @@ function drawRhythmStage(l){
  (skylines[P.i]||skylines[0]).forEach((b,i)=>{x.fillStyle=i%2?'#17283a':'#203148';x.fillRect(b[0],b[1],b[2],b[3]);for(let wx=b[0]+7;wx<b[0]+b[2]-4;wx+=12)for(let wy=b[1]+10;wy<Math.min(205,b[1]+b[3]-8);wy+=17){x.fillStyle=Math.floor(wx+wy+gt*2)%5===0?'#f6cf7d66':'#f6cf7d16';x.fillRect(wx,wy,3,5)}});
  x.fillStyle='#ffffff0b';x.fillRect(0,205,W,45);
  const glow=x.createRadialGradient(200,110,4,200,110,210);glow.addColorStop(0,l.col[0]+'66');glow.addColorStop(1,'#080e1b00');x.fillStyle=glow;x.fillRect(0,25,W,205);
- x.font='700 10px system-ui';x.textAlign='left';x.fillStyle='#f8e6c8';x.fillText(l.c.toUpperCase()+'  /  DESAFIO DE RITMO',14,17);
+ x.font='700 10px system-ui';x.textAlign='left';x.fillStyle='#f8e6c8';x.fillText((P.bossMode?'BOSS FIGHT':l.c.toUpperCase())+'  /  DESAFIO DE RITMO',14,17);
  x.textAlign='right';x.fillStyle='#f6cf7d';x.fillText('NOTA '+Math.min(P.step+1,seq.length)+' / '+seq.length,386,17);
- for(let lane=0;lane<6;lane++){
+ for(let lane=0;lane<3;lane++){
   const xx=left+lane*lw,activeLane=seq[P.step]&&rhythmLane(seq[P.step])===lane;x.fillStyle=activeLane?'#ffffff18':'#ffffff0b';x.fillRect(xx,top,lw-5,bottom-top);
   x.fillStyle=colors[lane];x.globalAlpha=activeLane?1:.65;x.fillRect(xx,top,activeLane?3:2,bottom-top);x.globalAlpha=1;
   x.font='700 6px system-ui';x.textAlign='center';x.fillStyle=colors[lane];x.fillText(names[lane],xx+(lw-5)/2,top-7);
@@ -573,7 +729,7 @@ function drawRhythmStage(l){
   if(yy<top-16||yy>bottom+8)continue;
   const active=j===P.step;x.save();x.shadowColor=colors[lane];x.shadowBlur=active?18:9;
   x.fillStyle=colors[lane];x.beginPath();x.roundRect(xx,yy-11,30,22,7);x.fill();x.restore();
-  x.fillStyle='#101522';x.font='900 12px system-ui';x.textAlign='center';x.fillText(seq[j][0]==='k'?KL[+seq[j].slice(1)].toUpperCase():BL[+seq[j].slice(1)].toUpperCase(),xx+15,yy+4);
+  x.fillStyle='#101522';x.font='900 12px system-ui';x.textAlign='center';x.fillText(KL[+seq[j].slice(1)].toUpperCase(),xx+15,yy+4);
  }
  // zona de precisão e linha de execução
  x.fillStyle='#ffffff12';x.fillRect(14,hit-5,372,10);
@@ -612,10 +768,10 @@ function drawAccordion(){
  // teclado de piano
  for(let k=0;k<7;k++){const yy=top+7+k*12.1;x.fillStyle='#fff3d9';x.beginPath();x.roundRect(left+8,yy,47,11.5,2);x.fill();x.strokeStyle='#bda78b';x.lineWidth=.6;x.stroke()}
  for(let k of [0,1,3,4,5]){const yy=top+13+k*12.1;x.fillStyle='#282333';x.beginPath();x.roundRect(left+36,yy,15,6.5,2);x.fill()}
- // botões de baixos
- for(let r=0;r<5;r++)for(let c=0;c<2;c++){const bx=right-33+c*17,by=top+15+r*16;x.fillStyle='#241c29';x.beginPath();x.arc(bx,by+1,6.5,0,Math.PI*2);x.fill();const bg=x.createRadialGradient(bx-2,by-2,1,bx,by,5);bg.addColorStop(0,'#fff9e8');bg.addColorStop(1,'#d5b98b');x.fillStyle=bg;x.beginPath();x.arc(bx,by,4.8,0,Math.PI*2);x.fill()}
+ // grade decorativa do lado direito (sem baixos)
+ for(let r=0;r<7;r++){x.fillStyle='#241c29';x.beginPath();x.roundRect(right-37,top+10+r*12.1,29,6,3);x.fill();x.fillStyle='#d5b98b';x.fillRect(right-33,top+12.5+r*12.1,21,1.2)}
  // pequenos detalhes e assinatura
- x.fillStyle='#f6d9a2';x.font='bold 6px system-ui';x.textAlign='center';x.fillText('MELODIA',left+32,bottom-5);x.fillText('BAIXOS',right-22,bottom-5);
+ x.fillStyle='#f6d9a2';x.font='bold 6px system-ui';x.textAlign='center';x.fillText('MELODIA',left+32,bottom-5);
 }
 function sky(i){x.beginPath();x.moveTo(0,150);
 if(i==0){for(let k=0;k<=8;k++)x.lineTo(k*50,100+Math.sin(k*1.7)*22);x.lineTo(W,150);x.fill();[[40,118],[150,126],[300,112]].forEach(h=>x.fillRect(h[0],h[1],34,30))}
@@ -629,22 +785,42 @@ if(P.play&&!P.done&&(l.ty==='seq'||l.ty==='run'))drawRhythmStage(l);else drawAcc
 x.fillStyle='rgba(0,0,0,.4)';x.fillRect(20,232,360,8);x.fillStyle=pr>.12?'#ffd45e':'#8a6d3b';x.fillRect(20,232,360*pr,8);
 if(l.ty=='swell'){x.fillStyle='rgba(60,220,120,.45)';x.fillRect(20+360*l.lo,228,360*(l.hi-l.lo),16)}
 x.font='600 13px Fraunces,Georgia,serif';x.fillStyle='#fff3dc';x.textAlign='left';x.fillText(l.c+' · '+l.y,12,20);x.fillText('FOLE · AR '+Math.round(pr*100)+'%',20,226);
-if(P.play&&!P.done){const r=l.s?P.step/l.s.length:l.ty=='swell'?P.hold/l.need:P.en/100;x.fillStyle='rgba(0,0,0,.4)';x.fillRect(12,30,200,8);x.fillStyle='#2a9d8f';x.fillRect(12,30,200*Math.min(1,r),8);if(P.t){x.fillStyle='#ffe08a';x.fillText(Math.max(0,l.lim-P.t).toFixed(1)+'s',220,38)}}
+// Sequência ativa (inclui a do boss), usada tanto no progresso quanto no destaque da tecla.
+const sq=(P.bossMode||l.s)?activeSequence():null;
+if(P.play&&!P.done){const r=sq?P.step/Math.max(1,sq.length):l.ty=='swell'?P.hold/l.need:P.en/100;x.fillStyle='rgba(0,0,0,.4)';x.fillRect(12,30,200,8);x.fillStyle='#2a9d8f';x.fillRect(12,30,200*Math.min(1,r),8);if(P.t&&l.lim&&!P.bossMode){x.fillStyle='#ffe08a';x.fillText(Math.max(0,l.lim-P.t).toFixed(1)+'s',220,38)}}
 // Partículas são emitidas no fole; não dependem de coordenadas removidas.
 parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;x.globalAlpha=Math.max(0,p.l);x.fillStyle='#ffe08a';x.font='18px serif';x.fillText('♪',p.x,p.y)});x.globalAlpha=1;parts=parts.filter(p=>p.l>0);
-if(P.play&&!P.done&&Object.keys(held).length&&Math.random()<.12)parts.push({x:210+Math.random()*130,y:90+Math.random()*60,vx:-18+Math.random()*36,vy:-45-Math.random()*30,l:.8});
-const nx=P.play&&!P.done?(l.s?l.s[P.step]:l.k):null;document.querySelectorAll('.k,.b').forEach(b=>b.classList.toggle('nx',b.id==nx))}
+if(P.play&&!P.done&&!P.paused&&Object.keys(held).length&&Math.random()<.12)parts.push({x:210+Math.random()*130,y:90+Math.random()*60,vx:-18+Math.random()*36,vy:-45-Math.random()*30,l:.8});
+const nx=P.play&&!P.done?(sq?sq[P.step]:l.k):null;document.querySelectorAll('.k').forEach(b=>b.classList.toggle('nx',b.id==nx))}
+const trEl=document.getElementById('travel');
 let lt=0;function loop(t){const dt=Math.min(.05,(t-(lt||t))/1e3);lt=t;if(!P.paused)gt+=dt;
 if(keys.arrowleft)bt=Math.max(0,bt-1.4*dt);if(keys.arrowright)bt=Math.min(1,bt+1.4*dt);
-bx+=(bt-bx)*Math.min(1,dt*12);const v=Math.abs(bx-pb)/Math.max(dt,.001);pb=bx;const target=drag?Math.min(1,.16+v*.24):Math.max(0,pr-dt*.22);pr+=(target-pr)*Math.min(1,dt*8);
-if(pressureGain)pressureGain.gain.setTargetAtTime(Math.min(1,pr*1.25),ac.currentTime,.035);logic(dt);draw(dt);requestAnimationFrame(loop)}
+bx+=(bt-bx)*Math.min(1,dt*12);const v=Math.abs(bx-pb)/Math.max(dt,.001);pb=bx;
+// As setas ← → também bombeiam o fole (antes só o mouse/toque gerava pressão).
+const pumping=drag||keys.arrowleft||keys.arrowright;
+const holdAir=keys[' ']&&!pumping; // segurar ESPAÇO mantém o fole com ar (o polegar fica livre)
+const target=pumping?Math.min(1,.16+v*(drag?.24:.4)):holdAir?.5:Math.max(0,pr-dt*.1);pr+=(target-pr)*Math.min(1,dt*8);
+// Um erro de desenho não pode mais matar o loop do jogo.
+try{if(pressureGain&&ac)pressureGain.gain.setTargetAtTime(Math.min(1,pr*1.25),ac.currentTime,.035);logic(dt);if(!trEl.classList.contains('show'))draw(dt)}catch(err){console.error(err)}
+requestAnimationFrame(loop)}
 chips();$('#journal').onclick=showJournal;$('#about').onclick=showAbout;
-  $('#pause').onclick=()=>{if(!P.play||P.done)return;P.paused=!P.paused;if(P.paused){Object.keys(held).forEach(up);backing(0);$('#pause').textContent='▶ Retomar';msg('JOGO PAUSADO · seu progresso está preservado.');}else{init();backing(1);$('#pause').textContent='Ⅱ Pausar';msg('De volta ao ritmo!');}};
- $('#vol').oninput=e=>{volume=Number(e.target.value)/100;if(master)master.gain.setTargetAtTime(volume,ac.currentTime,.04);};
- $('#admin').onclick=openAdmin;$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'Ativar som':'Silenciar';if(master)master.gain.setTargetAtTime(muted?0:volume,ac.currentTime,.04);};
- msg('Bombeie o fole arrastando para os lados: sem ar, as notas não saem. Toque nas teclas e nos baixos.');requestAnimationFrame(loop);
-ui.style.display='flex';ui.innerHTML=`<div class=card style="border:0;background:none"><h1>FOLE</h1><h2>A jornada de Mestre Sivuca</h2><p>Você acompanha <b>Mestre Sivuca</b> desde a infância em Itabaiana até sua consagração como músico de alcance internacional. Cada capítulo revela um momento real de sua trajetória e propõe um desafio musical inspirado nele.</p><button class=go id=n>Começar</button>${(save.current||(save.d>0&&save.d<LV.length))?'<button class=go id=cn>Continuar jornada</button>':''}<p class=f>Como jogar: arraste o fole para controlar o ar e toque nas teclas e nos baixos. As notas iluminadas indicam a sequência. O progresso do desafio é salvo automaticamente.</p><p class=f>As cenas e diálogos são dramatizações; não são falas reais de Sivuca ou de pessoas próximas. As escolhas mudam apenas a experiência do jogador, não os fatos históricos.</p></div>`;
-$('#n').onclick=()=>{save.current=null;sv();ui.style.display='none';init();arrive(0)};if($('#cn'))$('#cn').onclick=()=>{ui.style.display='none';init();if(save.current){const q=save.current;P={i:q.i,step:q.step,t:q.t,hold:q.hold,en:q.en,paused:0,jamLastType:q.jamLastType??null,last:null,bl:null,done:0,play:1,ty:q.ty,score:q.score,rhythmStart:gt+2.2,choice:q.choice,choiceBonus:q.choiceBonus,choiceText:q.choiceText,combo:q.combo,miss:q.miss,perfect:q.perfect,hits:q.hits||0,totalTiming:q.totalTiming||0};chips();refreshHud();$('#pause').disabled=false;$('#pause').textContent='Ⅱ Pausar';backing(1);msg('Desafio retomado do último ponto salvo.');}else arrive(Math.min(save.d,LV.length-1));};
-document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('visibilitychange',()=>{if(document.hidden){Object.keys(held).forEach(up);backing(0);checkpoint()}else if(P.play&&!P.done){init();backing(1)}});
+  $('#pause').onclick=()=>{if(!P.play||P.done)return;P.autoPaused=0;P.paused=!P.paused;if(P.paused){releaseAll();backing(0);$('#pause').textContent='▶ Retomar';msg('JOGO PAUSADO · seu progresso está preservado.');}else{init();backing(1);$('#pause').textContent='Ⅱ Pausar';msg('De volta ao ritmo!');}};
+ $('#vol').oninput=e=>{volume=Number(e.target.value)/100;if(master)master.gain.setTargetAtTime(muted?0:volume,ac.currentTime,.04);};
+ $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'Ativar som':'Silenciar';if(master)master.gain.setTargetAtTime(muted?0:volume,ac.currentTime,.04);};
+ msg('Dê ar ao fole: segure ESPAÇO (ou arraste / use ← →). Melodia: Q W E A S D.');requestAnimationFrame(loop);
+ui.style.display='flex';ui.innerHTML=`<div class=card style="border:0;background:none"><h1>FOLE</h1><h2>A jornada de Mestre Sivuca</h2><p>Você acompanha <b>Mestre Sivuca</b> desde a infância em Itabaiana até sua consagração como músico de alcance internacional. Cada capítulo revela um momento real de sua trajetória e propõe um desafio musical inspirado nele.</p><button class=go id=n>Começar</button><button class="go alt" id=adm>🔧 Modo admin</button>${(save.current||(save.d>0&&save.d<LV.length))?'<button class=go id=cn>Continuar jornada</button>':''}<p class=f>Como jogar: segure ESPAÇO (ou arraste o fole / use ← →) para dar ar. Melodia: Q W E A S D. As notas iluminadas indicam a sequência. O progresso do desafio é salvo automaticamente.</p><p class=f>As cenas e diálogos são dramatizações; não são falas reais de Sivuca ou de pessoas próximas. As escolhas mudam apenas a experiência do jogador, não os fatos históricos.</p></div>`;
+$('#n').onclick=()=>{save.current=null;sv();ui.style.display='none';init();arrive(0)};
+$('#adm').onclick=()=>{setAdmin(true);ui.style.display='none';init()};
+$('#admin').onclick=()=>setAdmin(!adminOn);
+setAdmin(adminOn,true);
+if($('#cn'))$('#cn').onclick=()=>{ui.style.display='none';init();if(save.current){
+ const q=save.current;
+ P={i:q.i,step:q.step,t:q.t,hold:q.hold,en:q.en,paused:0,jamLastType:q.jamLastType??null,last:null,bl:null,done:0,play:1,ty:q.ty,score:q.score,choice:q.choice,choiceBonus:q.choiceBonus,choiceText:q.choiceText,combo:q.combo,miss:q.miss,perfect:q.perfect,hits:q.hits||0,totalTiming:q.totalTiming||0};
+ // Alinha o relógio do ritmo ao passo salvo: a próxima nota chega em ~2,2 s, sem esperar o tempo das notas anteriores.
+ P.rhythmStart=gt+2.2-(P.step||0)*rhythmConfig().beat;
+ chips();refreshHud();$('#pause').disabled=false;$('#pause').textContent='Ⅱ Pausar';backing(1);msg('Desafio retomado do último ponto salvo.');
+}else arrive(Math.min(save.d,LV.length-1));};
+// Bloqueia o menu de contexto apenas nos controles do jogo, não na página inteira.
+['#c','#kb'].forEach(s=>{const el=$(s);if(el)el.addEventListener('contextmenu',e=>e.preventDefault())});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseAll();backing(0);checkpoint()}else if(P.play&&!P.done&&!P.paused){init();backing(1)}});
 </script></body></html>
