@@ -681,7 +681,7 @@ function launchBoss(){
 function logic(dt){if(!P.play||P.done||P.paused)return;const l=LV[P.i];
 if(l.ty==='seq'||l.ty==='run'){
  if(l.ty==='run'&&!P.bossMode&&P.t){P.t+=dt;if(P.t>l.lim){
-  // Estourou o tempo: reinicia a sequência e zera a pontuação acumulada, para não somar entre tentativas.
+  // Estourou o tempo: reinicia a sequência, mas preserva a pontuação já conquistada.
   P.step=0;P.t=0;P.combo=0;P.bl=null;P.rhythmStart=gt+2.2;
   msg('O tempo da rodada acabou. A sequência recomeça, mas seus pontos continuam.');refreshHud();checkpoint();}}
  const seq=activeSequence(),target=(P.rhythmStart||gt+2.2)+(P.step||0)*rhythmConfig().beat;
