@@ -700,6 +700,41 @@ else if(Math.floor(gt*2)!==Math.floor((gt-dt)*2))checkpoint();}
 
 function activeSequence(){return P.bossMode?P.bossSequence:(LV[P.i].s||[])}
 function rhythmLane(id){const n=+id.slice(1);return usesAllKeys()?Math.floor(n/2):n}
+
+function drawSivucaMascot(px,py,scale=1,clock=gt,alpha=1){
+ x.save();x.translate(px,py+Math.sin(clock*3)*2*scale);x.scale(scale,scale);x.globalAlpha=alpha;
+ // Sombra e pernas: personagem vetorial simples, animado sem interferir nos comandos.
+ x.fillStyle='#05091488';x.beginPath();x.ellipse(0,2,17,4,0,0,Math.PI*2);x.fill();
+ const step=Math.sin(clock*5)*3;
+ x.strokeStyle='#e8bd83';x.lineWidth=4;x.lineCap='round';
+ x.beginPath();x.moveTo(-5,-15);x.lineTo(-7+step,-3);x.moveTo(5,-15);x.lineTo(7-step,-3);x.stroke();
+ x.fillStyle='#332342';x.fillRect(-13,-4,11,4);x.fillRect(3,-4,11,4);
+ // Casaco
+ x.fillStyle='#6e426c';x.beginPath();x.moveTo(-11,-36);x.quadraticCurveTo(0,-42,11,-36);x.lineTo(13,-16);x.quadraticCurveTo(0,-11,-13,-16);x.closePath();x.fill();
+ x.fillStyle='#f4d5a6';x.fillRect(-2,-36,4,18);
+ // Braços em balanço
+ const arm=Math.sin(clock*4)*5;
+ x.strokeStyle='#e8bd83';x.lineWidth=4;x.beginPath();x.moveTo(-9,-33);x.lineTo(-17,-24+arm);x.moveTo(9,-33);x.lineTo(17,-25-arm);x.stroke();
+ // Rosto e cabelo
+ x.fillStyle='#a96845';x.beginPath();x.arc(0,-47,10,0,Math.PI*2);x.fill();
+ x.fillStyle='#30202b';x.beginPath();x.arc(0,-51,10,Math.PI,Math.PI*2);x.fill();x.fillRect(-10,-51,20,4);
+ // Chapéu estilizado
+ x.fillStyle='#e6b75e';x.beginPath();x.ellipse(0,-56,14,3,0,0,Math.PI*2);x.fill();x.fillRect(-8,-64,16,8);
+ // Pequeno instrumento decorativo, sem mecânica ou animação de fole
+ x.fillStyle='#d9a34d';x.beginPath();x.roundRect(-10,-31,20,16,3);x.fill();
+ x.strokeStyle='#51354b';x.lineWidth=1;x.strokeRect(-7,-28,5,10);x.strokeRect(1,-28,5,10);
+ x.fillStyle='#fff0c9';for(let k=0;k<3;k++)x.fillRect(-6+k*4,-26,1,6);
+ // Notas flutuantes
+ x.globalAlpha=alpha*(.35+.35*(.5+.5*Math.sin(clock*3)));
+ x.fillStyle='#ffe08a';x.font='bold 12px Georgia';x.fillText('♪',13,-57-Math.sin(clock*2)*5);
+ x.restore();
+}
+function drawAmbientLights(){
+ x.save();
+ for(let i=0;i<9;i++){const px=(i*53+gt*(8+i%3*3))%420,py=48+(i*31)%150+Math.sin(gt*1.8+i)*5;x.globalAlpha=.18+.25*(.5+.5*Math.sin(gt*3+i));x.fillStyle=i%2?'#83d6cf':'#ffe08a';x.beginPath();x.arc(px,py,1.2+(i%3)*.45,0,Math.PI*2);x.fill()}
+ x.restore();
+}
+
 function drawRhythmStage(l){
  const names=usesAllKeys()?[0,1,2].map(n=>'PISTA '+(n+1)+' · '+KL[2*n].toUpperCase()+'/'+KL[2*n+1].toUpperCase()):['TECLA Q','TECLA W','TECLA E'],colors=['#f6c86d','#83d6cf','#f08b78'],left=16,lw=122,top=53,bottom=211,hit=183,beat=rhythmConfig().beat,start=P.rhythmStart||gt+2.2,seq=activeSequence();
  // Cada cidade recebe uma silhueta própria, com luzes de palco.
@@ -713,6 +748,7 @@ function drawRhythmStage(l){
   [[0,133,48,75],[56,114,44,94],[111,138,50,70],[170,107,42,101],[220,125,52,83],[282,105,50,103],[342,130,58,78]],
   [[0,128,52,80],[62,108,42,100],[114,135,48,73],[174,113,50,95],[235,132,45,76],[292,104,52,104],[354,126,46,82]]
  ];
+ drawAmbientLights();drawSivucaMascot(375,202,.58,gt,.68);
  (skylines[P.i]||skylines[0]).forEach((b,i)=>{x.fillStyle=i%2?'#17283a':'#203148';x.fillRect(b[0],b[1],b[2],b[3]);for(let wx=b[0]+7;wx<b[0]+b[2]-4;wx+=12)for(let wy=b[1]+10;wy<Math.min(205,b[1]+b[3]-8);wy+=17){x.fillStyle=Math.floor(wx+wy+gt*2)%5===0?'#f6cf7d66':'#f6cf7d16';x.fillRect(wx,wy,3,5)}});
  x.fillStyle='#ffffff0b';x.fillRect(0,205,W,45);
  const glow=x.createRadialGradient(200,110,4,200,110,210);glow.addColorStop(0,l.col[0]+'66');glow.addColorStop(1,'#080e1b00');x.fillStyle=glow;x.fillRect(0,25,W,205);
@@ -754,11 +790,14 @@ function drawRhythmStage(l){
 
 function drawKeyboardStage(){
   const wide=usesAllKeys(),count=wide?6:3,keys=wide?KL:'qwe';
-  x.fillStyle='#0b1020';x.fillRect(0,0,W,H);
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#17223a');bg.addColorStop(1,'#080e1b');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  drawAmbientLights();
+  x.save();x.globalAlpha=.16;const beam=x.createRadialGradient(350,205,2,350,205,155);beam.addColorStop(0,'#f6c86d');beam.addColorStop(1,'#f6c86d00');x.fillStyle=beam;x.fillRect(190,40,210,210);x.restore();
+  drawSivucaMascot(354,242,.78,gt,.96);
   x.textAlign='center';x.fillStyle='#f8e6c8';x.font='700 12px system-ui';x.fillText(wide?'DESAFIO ESPECIAL · SEIS TECLAS':'FASE NORMAL · Q W E',200,62);
   const gap=10,w=(330-gap*(count-1))/count,left=35;
   for(let i=0;i<count;i++){const xx=left+i*(w+gap),active=!!held['k'+i];x.fillStyle=active?'#f6cf7d':'#1c2a40';x.beginPath();x.roundRect(xx,92,w,86,12);x.fill();x.strokeStyle=active?'#fff0c9':'#66809a';x.lineWidth=2;x.stroke();x.fillStyle=active?'#101522':'#f8e6c8';x.font='900 27px system-ui';x.fillText(keys[i].toUpperCase(),xx+w/2,145)}
-  x.fillStyle='#f6cf7d';x.font='700 10px system-ui';x.fillText(wide?'Use Q W E A S D':'Use somente Q W E',200,210);
+  x.fillStyle='#f6cf7d';x.font='700 10px system-ui';x.fillText(wide?'Use Q W E A S D':'Use somente Q W E',190,218);
  }
 function sky(i){x.beginPath();x.moveTo(0,150);
 if(i==0){for(let k=0;k<=8;k++)x.lineTo(k*50,100+Math.sin(k*1.7)*22);x.lineTo(W,150);x.fill();[[40,118],[150,126],[300,112]].forEach(h=>x.fillRect(h[0],h[1],34,30))}
