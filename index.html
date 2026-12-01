@@ -270,9 +270,16 @@ canvas{image-rendering:auto}
 .travel-cloud{will-change:translate}
 .travel-copy h2{text-shadow:0 4px 14px #0008}
 .travel-plane{animation:none!important}
+
+/* Teclas indisponíveis saem da interface, em vez de parecerem opções válidas. */
+#ks .k:disabled{display:none}
+#ks .k{user-select:none;-webkit-user-select:none;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+#ks .k.nx{outline:3px solid #ffe08a;outline-offset:2px;filter:brightness(1.14);animation:keyHint .7s ease-in-out infinite alternate}
+#ks .k:focus-visible{outline:3px solid #83d6cf;outline-offset:3px}
+@keyframes keyHint{to{box-shadow:0 0 22px 5px #ffd16699;transform:translateY(-3px)}}
 </style>
 <meta name="theme-color" content="#100d20"><meta name="description" content="Uma aventura musical e biográfica sobre Mestre Sivuca, músico paraibano."><meta property="og:type" content="website"><meta property="og:title" content="FOLE — A Jornada de Mestre Sivuca"><meta property="og:description" content="Uma aventura musical e biográfica pela trajetória de Mestre Sivuca."><meta name="color-scheme" content="dark"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6c66e'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23201a19'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
-</head><body><div id="a"><div id="map" role="navigation" aria-label="Capítulos da jornada"></div><div id="tools"><button id="journal" type="button">📖 Diário</button><button id="about" type="button">✦ Sobre Sivuca</button><button id="admin" type="button">🔧 Admin</button><button id="pause" type="button" disabled>Ⅱ Pausar</button></div><div id="hud"><span class="tag" id="stage">JORNADA MUSICAL</span><span>⭐ <strong id="score">0</strong></span><span class="tag" id="best">Recorde: —</span></div><div id="goalbar"><span id="goaltext">Meta para avançar</span><div id="goaltrack"><i id="goalfill"></i></div><span id="goalpercent">0%</span></div><canvas id="c" width="800" height="500" role="img" aria-label="Ilustração da sanfona e indicador de pressão do fole"></canvas><div id="msg" role="status" aria-live="polite" aria-atomic="true"></div><div id="soundbar"><span>🔊 Som</span><input id="vol" type="range" min="0" max="100" value="72" aria-label="Volume do jogo"><button id="mute" type="button">Silenciar</button><span id="combo">Combo ×0</span></div><div id="kb" role="group" aria-label="Teclado musical: seis teclas de melodia (Q W E A S D)"><div id="ks"></div></div><div id="fl"></div><div id="travel" aria-live="polite"></div><div id="ui"></div></div>
+</head><body><div id="a"><div id="map" role="navigation" aria-label="Capítulos da jornada"></div><div id="tools"><button id="journal" type="button">📖 Diário</button><button id="about" type="button">✦ Sobre Sivuca</button><button id="admin" type="button">🔧 Admin</button><button id="pause" type="button" disabled>Ⅱ Pausar</button></div><div id="hud"><span class="tag" id="stage">JORNADA MUSICAL</span><span>⭐ <strong id="score">0</strong></span><span class="tag" id="best">Recorde: —</span></div><div id="goalbar"><span id="goaltext">Meta para avançar</span><div id="goaltrack"><i id="goalfill"></i></div><span id="goalpercent">0%</span></div><canvas id="c" width="800" height="500" role="img" aria-label="Cenário animado da jornada musical de Sivuca"></canvas><div id="msg" role="status" aria-live="polite" aria-atomic="true"></div><div id="soundbar"><span>🔊 Som</span><input id="vol" type="range" min="0" max="100" value="72" aria-label="Volume do jogo"><button id="mute" type="button">Silenciar</button><span id="combo">Combo ×0</span></div><div id="kb" role="group" aria-label="Teclado musical: seis teclas de melodia (Q W E A S D)"><div id="ks"></div></div><div id="fl"></div><div id="travel" aria-live="polite"></div><div id="ui"></div></div>
 <script>
 // Polyfill de roundRect para navegadores/WebViews antigos (Safari < 16, etc.)
 if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect){
@@ -290,54 +297,54 @@ const sv=()=>{try{localStorage.fole=JSON.stringify(save)}catch(e){}};
 let adminOn=!!save.admin;
 const KF=[392,440,494,523,587,659],KL='qweasd';
 const LV=[
-{c:'Itabaiana',n:'Itabaiana',y:'1939–1945',col:['#3b1d6e','#e07a3a'],t:'Severino Dias de Oliveira nasceu em Itabaiana, Paraíba, em 26 de maio de 1930. Em 13 de junho de 1939, aos nove anos, seu pai levou para casa uma sanfona de dois baixos que havia comprado para o irmão. O menino começou a experimentar o instrumento — e não parou mais.',tip:'Explore o primeiro tema: controle o fole e acompanhe as notas iluminadas.',g:'Primeiro tema: fole + melodia',ty:'seq',s:['k0','k1','k2','k4','k2','k1','k0','k2','k4','k5','k4','k2','k1','k0','k1','k2','k3','k2','k1','k0'],o:'A infância em Itabaiana foi o primeiro capítulo de uma trajetória que atravessaria fronteiras.',a:'Primeiro acorde',
+{c:'Itabaiana',n:'Itabaiana',y:'1939–1945',col:['#3b1d6e','#e07a3a'],t:'Severino Dias de Oliveira nasceu em Itabaiana, Paraíba, em 26 de maio de 1930. Em 13 de junho de 1939, aos nove anos, seu pai levou para casa uma sanfona de dois baixos que havia comprado para o irmão. O menino começou a experimentar o instrumento — e não parou mais.',tip:'Acompanhe as notas iluminadas e toque apenas Q, W e E.',g:'Primeiro tema: melodia em três teclas',ty:'seq',s:['k0','k1','k2','k1','k2','k1','k0','k2','k1','k2','k1','k2','k1','k0','k1','k2','k0','k2','k1','k0'],o:'A infância em Itabaiana foi o primeiro capítulo de uma trajetória que atravessaria fronteiras.',a:'Primeiro acorde',
 scenes:[
 ['Uma sanfona chega','Itabaiana, 13 de junho de 1939. A casa não é conhecida por ser um centro musical. Naquele dia, porém, uma sanfona entra na história da família.','Narrador','A sanfona não chega como um troféu. É apenas um instrumento — mas, nas mãos do menino Severino, abre uma possibilidade inesperada.'],
 ['O som encontra seu caminho','Sem músicos na família, Severino aprende a tocar de maneira autodidata. A prática transforma a curiosidade inicial em domínio do instrumento.','Voz dramatizada — familiar','“Tente mais uma vez. Cada tentativa encontra um som diferente.”'],
 ['As primeiras apresentações','Ainda criança e adolescente, Sivuca toca em festas, casamentos e encontros populares pelo interior. A música passa a fazer parte de sua vida cotidiana.','Narrador','O menino que aprendeu a explorar a sanfona começa a descobrir o que significa tocar para os outros.']
 ]},
-{c:'Recife',n:'Recife',y:'1945–1950',col:['#14405a','#2a9d8f'],t:'Aos 15 anos, Sivuca segue para Recife e participa do programa de calouros Divertimentos Guararapes, na Rádio Clube de Pernambuco. O maestro Nelson Ferreira o apresenta ao público com o nome artístico Sivuca. Em 1948, estuda harmonia e arranjo com Guerra-Peixe e trabalha na Rádio Jornal do Commercio. Em 1950, grava em parceria com Humberto Teixeira.',tip:'Siga as notas iluminadas e mantenha a levada no ritmo.',g:'Melodia em levada: siga o brilho',ty:'seq',s:['k0','k4','k3','k4','k2','k3','k2','k3','k0','k1','k2','k2','k3','k4','k0','k5','k4','k3','k2','k2','k1','k0','k0','k2'],o:'Recife transforma o talento em profissão e prepara Sivuca para novos palcos.',a:'Baião no baixo',
+{c:'Recife',n:'Recife',y:'1945–1950',col:['#14405a','#2a9d8f'],t:'Aos 15 anos, Sivuca segue para Recife e participa do programa de calouros Divertimentos Guararapes, na Rádio Clube de Pernambuco. O maestro Nelson Ferreira o apresenta ao público com o nome artístico Sivuca. Em 1948, estuda harmonia e arranjo com Guerra-Peixe e trabalha na Rádio Jornal do Commercio. Em 1950, grava em parceria com Humberto Teixeira.',tip:'Siga as notas iluminadas e mantenha a levada no ritmo.',g:'Melodia em levada: siga o brilho',ty:'seq',s:['k0','k1','k0','k1','k2','k0','k2','k0','k0','k1','k2','k2','k0','k1','k0','k2','k1','k0','k2','k2','k1','k0','k0','k2'],o:'Recife transforma o talento em profissão e prepara Sivuca para novos palcos.',a:'Ritmo de baião',
 scenes:[
 ['Uma cidade maior','Aos 15 anos, Severino deixa Itabaiana e segue para Recife. Em 1945, participa do programa de calouros Divertimentos Guararapes, na Rádio Clube de Pernambuco.','Narrador','Na Rádio Clube de Pernambuco, ele começa a construir sua trajetória profissional.'],
 ['Um nome para os palcos','O maestro Nelson Ferreira considera o nome Severino Dias de Oliveira comprido para os palcos e sugere Sivuca. O apelido acompanha o músico pelo resto da carreira.','Voz dramatizada — colega de rádio','“O rádio abre uma porta. O estudo ajuda a atravessá-la.”'],
 ['Aprender e gravar','Em 1948, Sivuca estuda harmonia e orquestração com Guerra-Peixe e passa a trabalhar na Rádio Jornal do Commercio. Em 1950, grava com Humberto Teixeira repertório ligado ao baião; “Adeus, Maria Fulô” se tornaria uma de suas gravações marcantes.','Narrador','A sanfona agora viaja também pelas ondas do rádio e pelos discos.']
 ]},
-{c:'Rio de Janeiro',n:'Rio',y:'1955–1958',col:['#7a1f3d','#f2a65a'],t:'Em abril de 1955, Sivuca muda-se para o Rio de Janeiro e trabalha como artista contratado da Rádio e TV Tupi. A cidade amplia seu contato com a cena musical brasileira.',tip:'Toque a corrida de notas no tempo indicado.',g:'Corrida de notas: complete a sequência',ty:'run',lim:18,s:['k0','k1','k2','k3','k4','k5','k4','k3','k2','k1','k0','k1','k3','k5','k4','k2','k0','k2','k4','k5','k3','k1','k0','k3'],o:'A experiência no rádio e na televisão amplia o alcance de sua música e abre caminho para apresentações internacionais.',a:'Dedos velozes',
+{c:'Rio de Janeiro',n:'Rio',y:'1955–1958',col:['#7a1f3d','#f2a65a'],t:'Em abril de 1955, Sivuca muda-se para o Rio de Janeiro e trabalha como artista contratado da Rádio e TV Tupi. A cidade amplia seu contato com a cena musical brasileira.',tip:'Toque a corrida de notas no tempo indicado.',g:'Corrida de notas: complete a sequência',ty:'run',lim:24,s:['k0','k1','k2','k0','k1','k2','k1','k0','k2','k1','k0','k1','k0','k2','k1','k2','k0','k2','k1','k2','k0','k1','k0','k0'],o:'A experiência no rádio e na televisão amplia o alcance de sua música e abre caminho para apresentações internacionais.',a:'Dedos velozes',
 scenes:[
 ['Chegada ao Rio','Abril de 1955. Sivuca chega ao Rio de Janeiro, um dos grandes centros de produção cultural do país. A mudança marca uma nova etapa de sua carreira.','Narrador','A cidade oferece estúdios, emissoras e encontros com músicos de diferentes trajetórias.'],
 ['Rádio e televisão','Durante cerca de três anos, Sivuca trabalha como artista contratado da Rádio e TV Tupi. O público passa a conhecer melhor seu trabalho.','Voz dramatizada — produtor','“O programa está prestes a começar. Prepare a sanfona.”'],
 ['Novas possibilidades','A rotina de apresentações exige versatilidade. O instrumento que nasceu ligado às festas populares também encontra espaço em novos formatos e públicos.','Narrador','O próximo passo será levar essa sonoridade para além do Brasil.']
 ]},
-{c:'Europa',n:'Europa',y:'1958–1964',col:['#1c1a40','#8e5ea2'],t:'Em 1958, Sivuca integra o grupo Os Brasileiros em uma turnê pela Europa. Depois vive em Lisboa e, a partir de 1959, trabalha em Paris por cerca de quatro anos. A experiência amplia seus encontros musicais e culturais.',tip:'Sustente a nota e controle o fole com calma.',g:'Sustente a nota na faixa de pressão',ty:'swell',k:'k2',lo:.3,hi:.7,need:2.5,o:'A experiência europeia prepara uma nova mudança: Nova York.',a:'Fole controlado',
+{c:'Europa',n:'Europa',y:'1958–1964',col:['#1c1a40','#8e5ea2'],t:'Em 1958, Sivuca integra o grupo Os Brasileiros em uma turnê pela Europa. Depois vive em Lisboa e, a partir de 1959, trabalha em Paris por cerca de quatro anos. A experiência amplia seus encontros musicais e culturais.',tip:'Nesta fase especial, use também A, S e D para completar a sequência.',g:'Desafio especial: melodia com seis teclas',ty:'run',lim:24,wideKeys:true,s:['k0','k3','k1','k4','k2','k5','k4','k2','k3','k1','k0','k5'],o:'A experiência europeia prepara uma nova mudança: Nova York.',a:'Fole controlado',
 scenes:[
 ['Do outro lado do Atlântico','Em 1958, depois de apresentações na Europa, Sivuca decide viver em Lisboa. A viagem representa uma mudança importante: sua música passa a circular em outro contexto cultural.','Narrador','A distância não apaga suas referências. Ela cria novas possibilidades de escuta.'],
 ['Paris','No ano seguinte, Sivuca segue para Paris e permanece na cidade por quatro anos. A capital francesa reúne artistas, estilos e públicos variados.','Voz dramatizada — músico','“Escute primeiro. Depois descubra como sua própria música conversa com o que encontrou.”'],
 ['Uma linguagem em expansão','A vivência fora do Brasil amplia os horizontes do instrumentista e arranjador. Sua trajetória passa a conectar experiências brasileiras e internacionais.','Narrador','A próxima etapa o levará aos Estados Unidos.']
 ]},
-{c:'Nova York',n:'N. York',y:'1964–1975',col:['#0b1d3a','#e76f51'],t:'Em 1964, Sivuca muda-se para Nova York. Atua como diretor musical em gravações da cantora sul-africana Miriam Makeba, excursiona por diferentes países e amplia sua atuação como arranjador e compositor, inclusive em projetos para cinema.',tip:'Alterne uma nota grave (Q W E) e uma aguda (A S D). Cada alternância completa parte da barra.',g:'Improviso: alterne notas graves e agudas até completar 100%',ty:'jam',o:'Depois de anos de trabalho internacional, Sivuca retorna ao Brasil em 1975.',a:'Improvisador',
+{c:'Nova York',n:'N. York',y:'1964–1975',col:['#0b1d3a','#e76f51'],t:'Em 1964, Sivuca muda-se para Nova York. Atua como diretor musical em gravações da cantora sul-africana Miriam Makeba, excursiona por diferentes países e amplia sua atuação como arranjador e compositor, inclusive em projetos para cinema.',tip:'Fase especial: alterne entre Q, W, E e as teclas A, S, D.',g:'Improviso: alterne as seis teclas até completar 100%',ty:'jam',o:'Depois de anos de trabalho internacional, Sivuca retorna ao Brasil em 1975.',a:'Improvisador',
 scenes:[
 ['Uma nova cidade','Em 1964, Sivuca muda-se para Nova York. A cidade reúne músicos de muitas origens e oferece novos caminhos de trabalho.','Narrador','A sanfona segue com ele, mas sua atuação musical vai além de um único instrumento ou estilo.'],
 ['Miriam Makeba','Sivuca trabalha com a cantora Miriam Makeba, participando de gravações e atividades musicais. A colaboração o conecta a uma carreira internacional intensa.','Voz dramatizada — músico da equipe','“A música precisa conversar com quem está ouvindo, mesmo quando todos vêm de lugares diferentes.”'],
 ['Música sem fronteiras','Ao longo desses anos, Sivuca excursiona pelo mundo, grava em países como Suécia e Japão e participa de projetos variados, levando a sanfona a contextos musicais diferentes.','Narrador','Em 1975, ele retorna ao Brasil com uma bagagem artística construída em muitos lugares.']
 ]},
-{c:'Brasil',n:'Brasil',y:'1975–2003',col:['#174b3c','#e0a84f'],t:'De volta ao Brasil em meados da década de 1970, Sivuca inicia uma fase intensa de criação e parcerias. Com a compositora Glória Gadelha, constrói uma colaboração marcante que inclui “Feira de Mangaio”. Também compõe “João e Maria” com Chico Buarque.',tip:'Alterne uma nota grave (Q W E) e uma aguda (A S D). Cada alternância completa parte da barra.',g:'Improviso: alterne notas graves e agudas até completar 100%',ty:'jam',o:'A carreira continua em movimento, unindo repertório popular, arranjos e novas experiências.',a:'Música de encontro',
+{c:'Brasil',n:'Brasil',y:'1975–2003',col:['#174b3c','#e0a84f'],t:'De volta ao Brasil em meados da década de 1970, Sivuca inicia uma fase intensa de criação e parcerias. Com a compositora Glória Gadelha, constrói uma colaboração marcante que inclui “Feira de Mangaio”. Também compõe “João e Maria” com Chico Buarque.',tip:'Fase especial: alterne entre Q, W, E e as teclas A, S, D.',g:'Improviso: alterne as seis teclas até completar 100%',ty:'jam',o:'A carreira continua em movimento, unindo repertório popular, arranjos e novas experiências.',a:'Música de encontro',
 scenes:[
 ['O retorno','Em 1975, depois de cerca de onze anos nos Estados Unidos, Sivuca retorna ao Brasil. Ele volta com experiência internacional e vontade de continuar divulgando a música brasileira.','Narrador','O retorno não é um ponto final. É o começo de uma nova fase de criação e colaboração.'],
 ['Glória Gadelha','Sivuca desenvolve uma parceria artística importante com a compositora Glória Gadelha. Juntos, criam músicas que se tornam parte do repertório brasileiro.','Voz dramatizada — parceira musical','“Uma ideia pode começar pequena e crescer quando duas pessoas criam juntas.”'],
 ['Feira de Mangaio','“Feira de Mangaio”, parceria com Glória Gadelha, torna-se uma de suas obras mais conhecidas. Sivuca também compõe “João e Maria” com Chico Buarque e mantém outras colaborações.','Narrador','Sua música continua dialogando com a tradição e com novas sonoridades.']
 ]},
-{c:'João Pessoa',n:'Legado',y:'2003–2006',col:['#26345c','#d58b59'],t:'Em 2003, Sivuca fixa residência em João Pessoa. Continua criando e revisitando sua obra; em 2006, lança “Sivuca Sinfônico”, com arranjos para a Orquestra Sinfônica do Recife. Morre em 14 de dezembro de 2006, em João Pessoa, deixando um legado que permanece vivo.',tip:'Faça uma última interpretação: toque a sequência final.',g:'Última interpretação: toque a melodia',ty:'seq',s:['k0','k2','k4','k5','k4','k2','k1','k0'],o:'A jornada termina, mas a música continua sendo tocada, estudada e compartilhada.',a:'Legado musical',
+{c:'João Pessoa',n:'Legado',y:'2003–2006',col:['#26345c','#d58b59'],t:'Em 2003, Sivuca fixa residência em João Pessoa. Continua criando e revisitando sua obra; em 2006, lança “Sivuca Sinfônico”, com arranjos para a Orquestra Sinfônica do Recife. Morre em 14 de dezembro de 2006, em João Pessoa, deixando um legado que permanece vivo.',tip:'Faça uma última interpretação: toque a sequência final.',g:'Última interpretação: toque a melodia',ty:'seq',s:['k0','k2','k1','k2','k1','k2','k1','k0'],o:'A jornada termina, mas a música continua sendo tocada, estudada e compartilhada.',a:'Legado musical',
 scenes:[
 ['A sanfona e a orquestra','Em 2006, “Sivuca Sinfônico” apresenta arranjos do próprio músico em diálogo com a Orquestra Sinfônica do Recife. A sanfona ocupa o centro de uma obra que aproxima linguagens populares e orquestrais.','Narrador','A trajetória de um instrumento popular encontra novas formas de expressão.'],
 ['De volta à Paraíba','Em 2003, Sivuca fixa residência em João Pessoa. Em 14 de dezembro de 2006, aos 76 anos, falece na capital paraibana.','Narrador','Sua história permanece ligada à Paraíba e à música brasileira.'],
 ['O som permanece','De Itabaiana aos palcos internacionais, a trajetória de Sivuca atravessa rádio, televisão, discos, parcerias e concertos.','Narrador','O legado não é apenas uma lista de lugares ou apresentações: é a música que continua encontrando novos ouvintes.']
 ]}
 ]
-let P={i:0},held={},bx=.5,bt=.5,pb=.5,pr=0,drag=0,keys={},parts=[],gt=0;
+let P={i:0},held={},keys={},parts=[],gt=0;
 const scoreEl=$('#score'),bestEl=$('#best'),stageEl=$('#stage');
 function minimumScore(l){
  if(P.bossMode)return Math.ceil((P.bossSequence||[]).length*115);
- if(l.ty==='seq'||l.ty==='run')return Math.ceil((l.s||[]).length*(145+(P.i||0)*3));
+ if(l.ty==='seq'||l.ty==='run')return Math.ceil((l.s||[]).length*(115+(P.i||0)*2));
  if(l.ty==='jam')return 200;
  if(l.ty==='swell')return 600;
  return 0;
@@ -354,32 +361,32 @@ function refreshHud(){
   if(fill)fill.style.width=ratio+'%';
   if(percent)percent.textContent=ratio+'%';
 }
-let master,compressor,pressureGain,backTimer=null,muted=false,volume=.72;
+let master,compressor,audioBus,backTimer=null,muted=false,volume=.72;
 function init(){
  if(ac){if(ac.state==='suspended')ac.resume();return}
  ac=new(window.AudioContext||window.webkitAudioContext)();
- pressureGain=ac.createGain();pressureGain.gain.value=0;
+ audioBus=ac.createGain();audioBus.gain.value=1;
  master=ac.createGain();master.gain.value=muted?0:volume;
  compressor=ac.createDynamicsCompressor();
  compressor.threshold.value=-20;compressor.knee.value=18;compressor.ratio.value=3;
  compressor.attack.value=.008;compressor.release.value=.18;
- pressureGain.connect(master);master.connect(compressor);compressor.connect(ac.destination);
+ audioBus.connect(master);master.connect(compressor);compressor.connect(ac.destination);
  // reverb curto (sala de forró): dá corpo e some a sensação de som "seco"
  const rl=Math.floor(ac.sampleRate*1.7),imp=ac.createBuffer(2,rl,ac.sampleRate);
  for(let c=0;c<2;c++){const d=imp.getChannelData(c);for(let i=0;i<rl;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,2.8)}
  const conv=ac.createConvolver();conv.buffer=imp;const wet=ac.createGain();wet.gain.value=.2;
- pressureGain.connect(wet);wet.connect(conv);conv.connect(master);
+ audioBus.connect(wet);wet.connect(conv);conv.connect(master);
 }
-function voice(fs,bass){
+function voice(fs){
  const t=ac.currentTime,g=ac.createGain(),pan=ac.createStereoPanner();
- const filter=ac.createBiquadFilter();filter.type='lowpass';filter.frequency.value=bass?1250:3000;filter.Q.value=.55;
+ const filter=ac.createBiquadFilter();filter.type='lowpass';filter.frequency.value=3000;filter.Q.value=.55;
  g.gain.setValueAtTime(.0001,t);
- g.gain.exponentialRampToValueAtTime(bass?.19:.145,t+.045);
- g.connect(filter);const body=ac.createBiquadFilter();body.type='peaking';body.frequency.value=bass?420:1150;body.gain.value=5;body.Q.value=1.1;filter.connect(body);body.connect(pan);pan.pan.value=bass?-.08:((Math.random()-.5)*.18);pan.connect(pressureGain);
- const os=[],partials=bass?[[1,'triangle',.72],[2,'sine',.2],[3,'sine',.08]]:[[1,'sawtooth',.30],[1.0035,'sawtooth',.22],[.9965,'square',.10],[2,'sine',.12],[3,'sine',.07],[4,'sine',.035]];
+ g.gain.exponentialRampToValueAtTime(.145,t+.045);
+ g.connect(filter);const body=ac.createBiquadFilter();body.type='peaking';body.frequency.value=1150;body.gain.value=5;body.Q.value=1.1;filter.connect(body);body.connect(pan);pan.pan.value=(Math.random()-.5)*.18;pan.connect(audioBus);
+ const os=[],partials=[[1,'sawtooth',.30],[1.0035,'sawtooth',.22],[.9965,'square',.10],[2,'sine',.12],[3,'sine',.07],[4,'sine',.035]];
  fs.forEach(f=>partials.forEach(([ratio,type,amp])=>{
   const o=ac.createOscillator(),og=ac.createGain();
-  o.type=type;o.frequency.value=f*ratio;o.detune.value=(Math.random()-.5)*(bass?2.5:5);
+  o.type=type;o.frequency.value=f*ratio;o.detune.value=(Math.random()-.5)*5;
   og.gain.value=amp/fs.length;o.connect(og).connect(g);o.start();os.push(o);
  }));
  // Subtle shared reed-like beating, without a harsh buzzer tone.
@@ -413,8 +420,8 @@ function backing(on){
   if(!ac||ac.state!=='running')return;
   const bar=Math.floor(step/16)%progression.length,ch=progression[bar],s=step%16,c=s%8;
   // zabumba: levada de baião (graves em 0 e 3, aro em 4 e 6)
-  if(c===0){drum('kick');pluck(ch[0]/2,.5,.085);}
-  if(c===3){drum('kick');pluck(ch[2]/2,.4,.06);}
+  if(c===0){drum('kick');/* sem linha de baixo */}
+  if(c===3){drum('kick');/* sem linha de baixo */}
   if(c===4||c===6)drum('snare');
   // triângulo contínuo, com acento no início de cada tempo
   if(s%2===0)drum('hat');
@@ -424,20 +431,16 @@ function backing(on){
   step++;
  },beat);
 }
-function rhythmConfig(){if(P.bossMode)return {beat:.48,perfect:.12,good:.23,ok:.38}; // boss: ritmo acelerado e pouca margem
- const i=P.i||0;return {beat:Math.max(.48,.72-i*.04),perfect:.16,good:.30,ok:.48}}
+function rhythmConfig(){if(P.bossMode)return {beat:.52,perfect:.16,good:.29,ok:.44}; // duelo especial, com uma margem justa
+ const i=P.i||0;return {beat:Math.max(.60,.82-i*.035),perfect:.19,good:.35,ok:.56}}
 function rhythmTiming(){const c=rhythmConfig(),target=(P.rhythmStart||gt+2.2)+(P.step||0)*c.beat,offset=gt-target,abs=Math.abs(offset);return {target,offset,abs,grade:abs<=c.perfect?'PERFEITO':abs<=c.good?'BOM':abs<=c.ok?'OK':'FORA DO TEMPO'}}
+function usesAllKeys(){const l=LV[P.i]||{};return !!(P.bossMode||l.ty==='jam'||l.wideKeys)}
 function down(id){
  init();if(held[id])return;
  if(P.paused)return; // sem tocar notas durante a pausa
  const b=id[0]==='k',n=+id.slice(1);
- // O fole precisa de ar para sustentar a execução: bombear antes e durante a música.
- if(P.play&&!P.done&&['jam','seq','run'].includes(P.ty)&&pr<.08){
-  msg('Falta ar no fole! Segure ESPAÇO (ou arraste / use ← →) e toque a próxima nota.');
-  return;
- }
- held[id]=voice([KF[n]],false);
- if(P.play&&!P.done&&['jam','seq','run'].includes(P.ty))pr=Math.max(0,pr-.01);
+ if(b&&n>2&&!usesAllKeys()){msg('Nesta fase, use somente Q, W e E.');return;}
+ held[id]=voice([KF[n]]);
  const el=$('#'+id);el&&el.classList.add('on');
  if(P.ty==='jam'&&P.play&&!P.done){
   const type=n<3?'grave':'agudo';
@@ -448,10 +451,10 @@ function down(id){
     P.combo=(P.combo||0)+1;
     P.score=(P.score||0)+25+Math.min(75,P.combo*3);
     refreshHud();
-    msg(P.en>=100?'Improviso completo!':`Boa! Improviso ${Math.round(P.en)}% · agora toque uma nota ${type==='grave'?'aguda (A S D)':'grave (Q W E)'}.`);
+    msg(P.en>=100?'Improviso completo!':`Boa! Improviso ${Math.round(P.en)}% · agora toque uma nota ${type==='grave'?'teclas A S D':'teclas Q W E'}.`);
     checkpoint();
    }else{
-    msg(`Agora toque uma nota ${type==='grave'?'aguda (A S D)':'grave (Q W E)'} para continuar o improviso.`);
+    msg(`Agora toque uma nota do grupo ${type==='grave'?'A S D':'Q W E'} para continuar o improviso.`);
    }
    P.last=id;
   }
@@ -474,7 +477,7 @@ function down(id){
     }else{
      P.judgement=correct?'FORA DO TEMPO':'NOTA ERRADA';P.judgementColor='#ff9c88';
      P.combo=0;P.miss=(P.miss||0)+1;P.score=(P.score||0)+10;
-     msg(correct?'Fora do tempo! A próxima nota já vem.':'Nota errada! Continue acompanhando a sequência.');
+     msg(correct?'Fora do tempo! A próxima nota já vem.':`Era ${KL[+expected.slice(1)].toUpperCase()}. Acompanhe a pista iluminada e tente a próxima.`);
     }
     if(P.ty==='run'&&!P.t)P.t=.001;
     checkpoint();refreshHud();
@@ -493,13 +496,12 @@ addEventListener('keydown',e=>{
  if(k==='arrowleft'||k==='arrowright'||k==='arrowup'||k==='arrowdown'||k===' ')e.preventDefault(); // evita rolar a página
  if(e.repeat)return;
  keys[k]=1;
- if(k.length==1){if(KL.includes(k))down('k'+KL.indexOf(k))}
+ if(k.length==1&&KL.includes(k)){const idx=KL.indexOf(k);if(idx<3||usesAllKeys())down('k'+idx)}
 });
 addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k===';')k='ç';if(k===' ')e.preventDefault();keys[k]=0;if(k.length==1){if(KL.includes(k))up('k'+KL.indexOf(k))}});
 // Ao perder o foco da janela, solta todas as teclas para não ficarem "presas".
-addEventListener('blur',()=>{keys={};drag=0;releaseAll()});
-function mv(e){const r=cv.getBoundingClientRect();bt=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));}
-cv.onpointerdown=e=>{init();drag=1;cv.setPointerCapture(e.pointerId);mv(e);if(!P.play||pr<.08)msg('Bombeie o fole: mova o dedo para a esquerda e para a direita para manter a pressão do ar.');};cv.onpointermove=e=>drag&&mv(e);cv.onpointerup=cv.onpointercancel=()=>{drag=0;};
+addEventListener('blur',()=>{keys={};releaseAll()});
+
 function card(h,b,fn){ui.innerHTML=`<div class=card>${h}<button class=go id=ok>${b}</button></div>`;ui.style.display='flex';$('#ok').onclick=()=>{ui.style.display='none';fn()}}
 const msg=s=>$('#msg').textContent=s;
 function flash(){const f=$('#fl');f.style.animation='none';void f.offsetWidth;f.style.animation='fl .8s'}
@@ -681,25 +683,60 @@ function launchBoss(){
 function logic(dt){if(!P.play||P.done||P.paused)return;const l=LV[P.i];
 if(l.ty==='seq'||l.ty==='run'){
  if(l.ty==='run'&&!P.bossMode&&P.t){P.t+=dt;if(P.t>l.lim){
-  // Estourou o tempo: reinicia a sequência e zera a pontuação acumulada, para não somar entre tentativas.
-  P.step=0;P.t=0;P.combo=0;P.score=0;P.hits=0;P.perfect=0;P.miss=0;P.totalTiming=0;P.bl=null;P.rhythmStart=gt+2.2;
-  msg('O tempo acabou. A sequência e a pontuação foram reiniciadas; siga a tecla iluminada.');refreshHud();checkpoint();}}
+  // Estourou o tempo: reinicia a sequência, mas preserva a pontuação já conquistada.
+  P.step=0;P.t=0;P.combo=0;P.bl=null;P.rhythmStart=gt+2.2;
+  msg('O tempo da rodada acabou. A sequência recomeça, mas seus pontos continuam.');refreshHud();checkpoint();}}
  const seq=activeSequence(),target=(P.rhythmStart||gt+2.2)+(P.step||0)*rhythmConfig().beat;
  if(seq[P.step]&&gt>target+rhythmConfig().ok){
-  P.step++;P.combo=0;P.miss=(P.miss||0)+1;P.judgement='NOTA PERDIDA';P.judgementColor='#ff9c88';P.judgementAt=gt;
-  msg('Nota perdida! Acompanhe a próxima na linha de execução.');checkpoint();refreshHud();
+  const missed=seq[P.step];P.step++;P.combo=0;P.miss=(P.miss||0)+1;P.judgement='NOTA PERDIDA';P.judgementColor='#ff9c88';P.judgementAt=gt;
+  msg('A nota era '+KL[+missed.slice(1)].toUpperCase()+'. Continue acompanhando a sequência.');checkpoint();refreshHud();
   if(P.step>=seq.length)win();
  }
  if(Math.floor(gt*2)!==Math.floor((gt-dt)*2))checkpoint();
 }
-else if(l.ty=='swell'){const ok=held[l.k]&&pr>l.lo&&pr<l.hi;P.hold=Math.max(0,P.hold+(ok?dt:-dt*.7));if(P.hold>=Math.min(l.need,2.5)){P.score=1000;refreshHud();win()}else if(Math.floor(gt*2)!==Math.floor((gt-dt)*2))checkpoint();}
+
 else if(l.ty==='jam'){if(P.en>=100){P.score=(P.score||0)+500;refreshHud();win()}else if(Math.floor(gt*2)!==Math.floor((gt-dt)*2))checkpoint();}
 else if(Math.floor(gt*2)!==Math.floor((gt-dt)*2))checkpoint();}
 
 function activeSequence(){return P.bossMode?P.bossSequence:(LV[P.i].s||[])}
-function rhythmLane(id){return Math.floor(+id.slice(1)/2)}
+function rhythmLane(id){const n=+id.slice(1);return usesAllKeys()?Math.floor(n/2):n}
+
+function drawSivucaMascot(px,py,scale=1,clock=gt,alpha=1){
+ x.save();x.translate(px,py+Math.sin(clock*3)*2*scale);x.scale(scale,scale);x.globalAlpha=alpha;
+ // Sombra e pernas: personagem vetorial simples, animado sem interferir nos comandos.
+ x.fillStyle='#05091488';x.beginPath();x.ellipse(0,2,17,4,0,0,Math.PI*2);x.fill();
+ const step=Math.sin(clock*5)*3;
+ x.strokeStyle='#e8bd83';x.lineWidth=4;x.lineCap='round';
+ x.beginPath();x.moveTo(-5,-15);x.lineTo(-7+step,-3);x.moveTo(5,-15);x.lineTo(7-step,-3);x.stroke();
+ x.fillStyle='#332342';x.fillRect(-13,-4,11,4);x.fillRect(3,-4,11,4);
+ // Casaco
+ x.fillStyle='#6e426c';x.beginPath();x.moveTo(-11,-36);x.quadraticCurveTo(0,-42,11,-36);x.lineTo(13,-16);x.quadraticCurveTo(0,-11,-13,-16);x.closePath();x.fill();
+ x.fillStyle='#f4d5a6';x.fillRect(-2,-36,4,18);
+ // Braços em balanço
+ const arm=Math.sin(clock*4)*5;
+ x.strokeStyle='#e8bd83';x.lineWidth=4;x.beginPath();x.moveTo(-9,-33);x.lineTo(-17,-24+arm);x.moveTo(9,-33);x.lineTo(17,-25-arm);x.stroke();
+ // Rosto e cabelo
+ x.fillStyle='#a96845';x.beginPath();x.arc(0,-47,10,0,Math.PI*2);x.fill();
+ x.fillStyle='#30202b';x.beginPath();x.arc(0,-51,10,Math.PI,Math.PI*2);x.fill();x.fillRect(-10,-51,20,4);
+ // Chapéu estilizado
+ x.fillStyle='#e6b75e';x.beginPath();x.ellipse(0,-56,14,3,0,0,Math.PI*2);x.fill();x.fillRect(-8,-64,16,8);
+ // Pequeno instrumento decorativo, sem mecânica ou animação de fole
+ x.fillStyle='#d9a34d';x.beginPath();x.roundRect(-10,-31,20,16,3);x.fill();
+ x.strokeStyle='#51354b';x.lineWidth=1;x.strokeRect(-7,-28,5,10);x.strokeRect(1,-28,5,10);
+ x.fillStyle='#fff0c9';for(let k=0;k<3;k++)x.fillRect(-6+k*4,-26,1,6);
+ // Notas flutuantes
+ x.globalAlpha=alpha*(.35+.35*(.5+.5*Math.sin(clock*3)));
+ x.fillStyle='#ffe08a';x.font='bold 12px Georgia';x.fillText('♪',13,-57-Math.sin(clock*2)*5);
+ x.restore();
+}
+function drawAmbientLights(){
+ x.save();
+ for(let i=0;i<9;i++){const px=(i*53+gt*(8+i%3*3))%420,py=48+(i*31)%150+Math.sin(gt*1.8+i)*5;x.globalAlpha=.18+.25*(.5+.5*Math.sin(gt*3+i));x.fillStyle=i%2?'#83d6cf':'#ffe08a';x.beginPath();x.arc(px,py,1.2+(i%3)*.45,0,Math.PI*2);x.fill()}
+ x.restore();
+}
+
 function drawRhythmStage(l){
- const names=[0,1,2].map(n=>'MEL '+(n+1)+' · '+KL[2*n].toUpperCase()+'/'+KL[2*n+1].toUpperCase()),colors=['#f6c86d','#83d6cf','#f08b78'],left=16,lw=122,top=53,bottom=211,hit=183,beat=rhythmConfig().beat,start=P.rhythmStart||gt+2.2,seq=activeSequence();
+ const names=usesAllKeys()?[0,1,2].map(n=>'PISTA '+(n+1)+' · '+KL[2*n].toUpperCase()+'/'+KL[2*n+1].toUpperCase()):['TECLA Q','TECLA W','TECLA E'],colors=['#f6c86d','#83d6cf','#f08b78'],left=16,lw=122,top=53,bottom=211,hit=183,beat=rhythmConfig().beat,start=P.rhythmStart||gt+2.2,seq=activeSequence();
  // Cada cidade recebe uma silhueta própria, com luzes de palco.
  x.fillStyle='#080e1b';x.fillRect(0,0,W,H);
  const skylines=[
@@ -711,11 +748,17 @@ function drawRhythmStage(l){
   [[0,133,48,75],[56,114,44,94],[111,138,50,70],[170,107,42,101],[220,125,52,83],[282,105,50,103],[342,130,58,78]],
   [[0,128,52,80],[62,108,42,100],[114,135,48,73],[174,113,50,95],[235,132,45,76],[292,104,52,104],[354,126,46,82]]
  ];
+ drawAmbientLights();
  (skylines[P.i]||skylines[0]).forEach((b,i)=>{x.fillStyle=i%2?'#17283a':'#203148';x.fillRect(b[0],b[1],b[2],b[3]);for(let wx=b[0]+7;wx<b[0]+b[2]-4;wx+=12)for(let wy=b[1]+10;wy<Math.min(205,b[1]+b[3]-8);wy+=17){x.fillStyle=Math.floor(wx+wy+gt*2)%5===0?'#f6cf7d66':'#f6cf7d16';x.fillRect(wx,wy,3,5)}});
  x.fillStyle='#ffffff0b';x.fillRect(0,205,W,45);
  const glow=x.createRadialGradient(200,110,4,200,110,210);glow.addColorStop(0,l.col[0]+'66');glow.addColorStop(1,'#080e1b00');x.fillStyle=glow;x.fillRect(0,25,W,205);
+ drawSivucaMascot(391,225,.48,gt,.62);
  x.font='700 10px system-ui';x.textAlign='left';x.fillStyle='#f8e6c8';x.fillText((P.bossMode?'BOSS FIGHT':l.c.toUpperCase())+'  /  DESAFIO DE RITMO',14,17);
  x.textAlign='right';x.fillStyle='#f6cf7d';x.fillText('NOTA '+Math.min(P.step+1,seq.length)+' / '+seq.length,386,17);
+ const upcoming=seq[P.step],upcomingKey=upcoming?KL[+upcoming.slice(1)].toUpperCase():'—';
+ x.textAlign='center';x.font='900 12px system-ui';x.fillStyle='#fff0c9';x.fillText('PRÓXIMA TECLA: '+upcomingKey,200,38);
+ const nextTarget=start+P.step*beat,untilHit=nextTarget-gt,windowNow=Math.abs(untilHit)<=rhythmConfig().ok;
+ if(upcoming&&windowNow){const lane=rhythmLane(upcoming),cx=left+lane*lw+(lw-5)/2;x.save();x.globalAlpha=.22+.18*Math.sin(gt*24);x.strokeStyle=colors[lane];x.lineWidth=3;x.beginPath();x.arc(cx,hit,25+Math.sin(gt*18)*4,0,Math.PI*2);x.stroke();x.restore();}
  for(let lane=0;lane<3;lane++){
   const xx=left+lane*lw,activeLane=seq[P.step]&&rhythmLane(seq[P.step])===lane;x.fillStyle=activeLane?'#ffffff18':'#ffffff0b';x.fillRect(xx,top,lw-5,bottom-top);
   x.fillStyle=colors[lane];x.globalAlpha=activeLane?1:.65;x.fillRect(xx,top,activeLane?3:2,bottom-top);x.globalAlpha=1;
@@ -733,10 +776,11 @@ function drawRhythmStage(l){
  }
  // zona de precisão e linha de execução
  x.fillStyle='#ffffff12';x.fillRect(14,hit-5,372,10);
+ if(seq[P.step]&&Math.abs((start+P.step*beat)-gt)<=rhythmConfig().ok){const lane=rhythmLane(seq[P.step]),xx=left+lane*lw;x.fillStyle=colors[lane]+'55';x.fillRect(xx,hit-8,lw-5,16);}
  x.fillStyle='#fff0c9';x.globalAlpha=.9;x.fillRect(14,hit,372,2);x.globalAlpha=1;
  x.fillStyle='#ffe2a0';x.font='800 8px system-ui';x.textAlign='left';x.fillText('TOQUE NA LINHA · TECLAS INDICADAS EM CADA PISTA',15,hit+17);
- if(P.judgement&&gt-(P.judgementAt||0)<.85){
-  const fade=1-(gt-(P.judgementAt||0))/.85;x.save();x.globalAlpha=Math.max(0,fade);x.textAlign='center';x.font='900 17px system-ui';x.fillStyle=P.judgementColor||'#fff0c9';x.shadowColor=P.judgementColor||'#fff0c9';x.shadowBlur=16;x.fillText(P.judgement,200,76-Math.max(0,gt-(P.judgementAt||0))*13);x.restore();
+ if(P.judgement&&gt-(P.judgementAt||0)<1.1){
+  const fade=1-(gt-(P.judgementAt||0))/1.1;x.save();x.globalAlpha=Math.max(0,fade);x.textAlign='center';x.font='900 17px system-ui';x.fillStyle=P.judgementColor||'#fff0c9';x.shadowColor=P.judgementColor||'#fff0c9';x.shadowBlur=16;x.fillText(P.judgement,200,76-Math.max(0,gt-(P.judgementAt||0))*13);x.restore();
  }
  // live timing pulse
  const beatPhase=((gt-start)%beat+beat)%beat;
@@ -745,34 +789,17 @@ function drawRhythmStage(l){
   x.textAlign='left';x.fillStyle='#c9d8ec';x.font='700 8px system-ui';x.fillText('ACERTOS '+(P.hits||0)+'  ·  ERROS '+(P.miss||0),14,242);
 }
 
-function drawAccordion(){
- const top=104,bottom=202,h=bottom-top;
- // O corpo acompanha a pressão: o fole abre ao bombear e fecha ao soltar.
- const opening=.72+Math.max(0,Math.min(1,bx))*.56;
- const bodyL=200-76*opening,bodyR=200+76*opening,left=bodyL-69,right=bodyR+69;
- // sombra suave no palco
- x.save();x.shadowColor='#130b1b';x.shadowBlur=18;x.shadowOffsetY=9;
- // caixas laterais em madeira escura
- const wood=x.createLinearGradient(0,top,0,bottom);wood.addColorStop(0,'#d9a96c');wood.addColorStop(.12,'#7b4939');wood.addColorStop(.55,'#3c2634');wood.addColorStop(1,'#1d1827');
- x.fillStyle=wood;x.beginPath();x.roundRect(left,top,65,h,10);x.fill();
- x.fillStyle=wood;x.beginPath();x.roundRect(right-45,top,45,h,10);x.fill();
- x.restore();
- // fole de couro vinho, com pregas simétricas
- const bell=x.createLinearGradient(bodyL,0,bodyR,0);bell.addColorStop(0,'#4c202b');bell.addColorStop(.2,'#a94e3b');bell.addColorStop(.5,'#6e3037');bell.addColorStop(.8,'#a94e3b');bell.addColorStop(1,'#4c202b');
- x.fillStyle=bell;x.beginPath();x.moveTo(bodyL,top+5);x.lineTo(bodyR,top+5);x.lineTo(bodyR-5,bottom-5);x.lineTo(bodyL+5,bottom-5);x.closePath();x.fill();
- for(let k=0;k<=10;k++){const xx=bodyL+5+k*14.2,zig=k%2?5:0;x.fillStyle=k%2?'#d47b55':'#672b34';x.beginPath();x.moveTo(xx,top+7);x.lineTo(xx+zig,top+15);x.lineTo(xx+zig,bottom-15);x.lineTo(xx,bottom-7);x.closePath();x.fill();x.strokeStyle='#f0b27a88';x.lineWidth=1.2;x.beginPath();x.moveTo(xx+1,top+10);x.lineTo(xx+1,bottom-10);x.stroke()}
- // filetes dourados do fole
- x.strokeStyle='#e9bd7d';x.lineWidth=2;x.beginPath();x.moveTo(bodyL,top+3);x.lineTo(bodyR,top+3);x.moveTo(bodyL+5,bottom-3);x.lineTo(bodyR-5,bottom-3);x.stroke();
- // molduras dos teclados
- x.strokeStyle='#f2d39b';x.lineWidth=2;x.beginPath();x.roundRect(left+2,top+2,61,h-4,8);x.stroke();x.beginPath();x.roundRect(right-43,top+2,41,h-4,8);x.stroke();
- // teclado de piano
- for(let k=0;k<7;k++){const yy=top+7+k*12.1;x.fillStyle='#fff3d9';x.beginPath();x.roundRect(left+8,yy,47,11.5,2);x.fill();x.strokeStyle='#bda78b';x.lineWidth=.6;x.stroke()}
- for(let k of [0,1,3,4,5]){const yy=top+13+k*12.1;x.fillStyle='#282333';x.beginPath();x.roundRect(left+36,yy,15,6.5,2);x.fill()}
- // grade decorativa do lado direito (sem baixos)
- for(let r=0;r<7;r++){x.fillStyle='#241c29';x.beginPath();x.roundRect(right-37,top+10+r*12.1,29,6,3);x.fill();x.fillStyle='#d5b98b';x.fillRect(right-33,top+12.5+r*12.1,21,1.2)}
- // pequenos detalhes e assinatura
- x.fillStyle='#f6d9a2';x.font='bold 6px system-ui';x.textAlign='center';x.fillText('MELODIA',left+32,bottom-5);
-}
+function drawKeyboardStage(){
+  const wide=usesAllKeys(),count=wide?6:3,keys=wide?KL:'qwe';
+  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#17223a');bg.addColorStop(1,'#080e1b');x.fillStyle=bg;x.fillRect(0,0,W,H);
+  drawAmbientLights();
+  x.save();x.globalAlpha=.16;const beam=x.createRadialGradient(350,205,2,350,205,155);beam.addColorStop(0,'#f6c86d');beam.addColorStop(1,'#f6c86d00');x.fillStyle=beam;x.fillRect(190,40,210,210);x.restore();
+  drawSivucaMascot(354,242,.78,gt,.96);
+  x.textAlign='center';x.fillStyle='#f8e6c8';x.font='700 12px system-ui';x.fillText(wide?'DESAFIO ESPECIAL · SEIS TECLAS':'FASE NORMAL · Q W E',200,62);
+  const gap=10,w=(330-gap*(count-1))/count,left=35;
+  for(let i=0;i<count;i++){const xx=left+i*(w+gap),active=!!held['k'+i];x.fillStyle=active?'#f6cf7d':'#1c2a40';x.beginPath();x.roundRect(xx,92,w,86,12);x.fill();x.strokeStyle=active?'#fff0c9':'#66809a';x.lineWidth=2;x.stroke();x.fillStyle=active?'#101522':'#f8e6c8';x.font='900 27px system-ui';x.fillText(keys[i].toUpperCase(),xx+w/2,145)}
+  x.fillStyle='#f6cf7d';x.font='700 10px system-ui';x.fillText(wide?'Use Q W E A S D':'Use somente Q W E',190,218);
+ }
 function sky(i){x.beginPath();x.moveTo(0,150);
 if(i==0){for(let k=0;k<=8;k++)x.lineTo(k*50,100+Math.sin(k*1.7)*22);x.lineTo(W,150);x.fill();[[40,118],[150,126],[300,112]].forEach(h=>x.fillRect(h[0],h[1],34,30))}
 else if(i==1){x.lineTo(0,150);x.fill();for(let k=0;k<5;k++){x.beginPath();x.arc(40+k*80,150,34,Math.PI,0);x.lineTo(74+k*80,150);x.fill()}x.fillRect(0,112,W,10)}
@@ -781,34 +808,23 @@ else if(i==3){x.lineTo(0,150);x.fill();x.beginPath();x.moveTo(150,150);x.lineTo(
 else{x.lineTo(0,150);x.fill();[[10,90],[60,60],[110,100],[170,40],[230,80],[290,55],[345,95]].forEach(b=>x.fillRect(b[0],b[1],40,150-b[1]))}}
 function draw(dt){const i=P.i||0,l=LV[i],c=l.col,g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
 x.fillStyle='rgba(255,230,160,.9)';x.beginPath();x.arc(340,64+Math.sin(gt)*3,24,0,7);x.fill();x.fillStyle='rgba(0,0,0,.28)';sky(i);
-if(P.play&&!P.done&&(l.ty==='seq'||l.ty==='run'))drawRhythmStage(l);else drawAccordion();
-x.fillStyle='rgba(0,0,0,.4)';x.fillRect(20,232,360,8);x.fillStyle=pr>.12?'#ffd45e':'#8a6d3b';x.fillRect(20,232,360*pr,8);
-if(l.ty=='swell'){x.fillStyle='rgba(60,220,120,.45)';x.fillRect(20+360*l.lo,228,360*(l.hi-l.lo),16)}
-x.font='600 13px Fraunces,Georgia,serif';x.fillStyle='#fff3dc';x.textAlign='left';x.fillText(l.c+' · '+l.y,12,20);x.fillText('FOLE · AR '+Math.round(pr*100)+'%',20,226);
-// Sequência ativa (inclui a do boss), usada tanto no progresso quanto no destaque da tecla.
+if(P.play&&!P.done&&(l.ty==='seq'||l.ty==='run'))drawRhythmStage(l);else drawKeyboardStage();
+x.font='600 13px Fraunces,Georgia,serif';x.fillStyle='#fff3dc';x.textAlign='left';x.fillText(l.c+' · '+l.y,12,20);
 const sq=(P.bossMode||l.s)?activeSequence():null;
-if(P.play&&!P.done){const r=sq?P.step/Math.max(1,sq.length):l.ty=='swell'?P.hold/l.need:P.en/100;x.fillStyle='rgba(0,0,0,.4)';x.fillRect(12,30,200,8);x.fillStyle='#2a9d8f';x.fillRect(12,30,200*Math.min(1,r),8);if(P.t&&l.lim&&!P.bossMode){x.fillStyle='#ffe08a';x.fillText(Math.max(0,l.lim-P.t).toFixed(1)+'s',220,38)}}
-// Partículas são emitidas no fole; não dependem de coordenadas removidas.
+if(P.play&&!P.done){const r=sq&&sq.length?P.step/Math.max(1,sq.length):P.en/100;x.fillStyle='rgba(0,0,0,.4)';x.fillRect(12,30,200,8);x.fillStyle='#2a9d8f';x.fillRect(12,30,200*Math.min(1,r),8);if(P.t&&l.lim&&!P.bossMode){x.fillStyle='#ffe08a';x.fillText(Math.max(0,l.lim-P.t).toFixed(1)+'s',220,38)}}
 parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;x.globalAlpha=Math.max(0,p.l);x.fillStyle='#ffe08a';x.font='18px serif';x.fillText('♪',p.x,p.y)});x.globalAlpha=1;parts=parts.filter(p=>p.l>0);
 if(P.play&&!P.done&&!P.paused&&Object.keys(held).length&&Math.random()<.12)parts.push({x:210+Math.random()*130,y:90+Math.random()*60,vx:-18+Math.random()*36,vy:-45-Math.random()*30,l:.8});
-const nx=P.play&&!P.done?(sq?sq[P.step]:l.k):null;document.querySelectorAll('.k').forEach(b=>b.classList.toggle('nx',b.id==nx))}
+const nx=P.play&&!P.done?(sq?sq[P.step]:null):null;document.querySelectorAll('.k').forEach((btn,index)=>{const locked=index>2&&!usesAllKeys();btn.disabled=locked;btn.classList.toggle('locked',locked);btn.classList.toggle('nx',btn.id===nx)})}
 const trEl=document.getElementById('travel');
 let lt=0;function loop(t){const dt=Math.min(.05,(t-(lt||t))/1e3);lt=t;if(!P.paused)gt+=dt;
-if(keys.arrowleft)bt=Math.max(0,bt-1.4*dt);if(keys.arrowright)bt=Math.min(1,bt+1.4*dt);
-bx+=(bt-bx)*Math.min(1,dt*12);const v=Math.abs(bx-pb)/Math.max(dt,.001);pb=bx;
-// As setas ← → também bombeiam o fole (antes só o mouse/toque gerava pressão).
-const pumping=drag||keys.arrowleft||keys.arrowright;
-const holdAir=keys[' ']&&!pumping; // segurar ESPAÇO mantém o fole com ar (o polegar fica livre)
-const target=pumping?Math.min(1,.16+v*(drag?.24:.4)):holdAir?.5:Math.max(0,pr-dt*.1);pr+=(target-pr)*Math.min(1,dt*8);
-// Um erro de desenho não pode mais matar o loop do jogo.
-try{if(pressureGain&&ac)pressureGain.gain.setTargetAtTime(Math.min(1,pr*1.25),ac.currentTime,.035);logic(dt);if(!trEl.classList.contains('show'))draw(dt)}catch(err){console.error(err)}
+try{logic(dt);if(!trEl.classList.contains('show'))draw(dt)}catch(err){console.error(err)}
 requestAnimationFrame(loop)}
 chips();$('#journal').onclick=showJournal;$('#about').onclick=showAbout;
   $('#pause').onclick=()=>{if(!P.play||P.done)return;P.autoPaused=0;P.paused=!P.paused;if(P.paused){releaseAll();backing(0);$('#pause').textContent='▶ Retomar';msg('JOGO PAUSADO · seu progresso está preservado.');}else{init();backing(1);$('#pause').textContent='Ⅱ Pausar';msg('De volta ao ritmo!');}};
  $('#vol').oninput=e=>{volume=Number(e.target.value)/100;if(master)master.gain.setTargetAtTime(muted?0:volume,ac.currentTime,.04);};
  $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'Ativar som':'Silenciar';if(master)master.gain.setTargetAtTime(muted?0:volume,ac.currentTime,.04);};
- msg('Dê ar ao fole: segure ESPAÇO (ou arraste / use ← →). Melodia: Q W E A S D.');requestAnimationFrame(loop);
-ui.style.display='flex';ui.innerHTML=`<div class=card style="border:0;background:none"><h1>FOLE</h1><h2>A jornada de Mestre Sivuca</h2><p>Você acompanha <b>Mestre Sivuca</b> desde a infância em Itabaiana até sua consagração como músico de alcance internacional. Cada capítulo revela um momento real de sua trajetória e propõe um desafio musical inspirado nele.</p><button class=go id=n>Começar</button><button class="go alt" id=adm>🔧 Modo admin</button>${(save.current||(save.d>0&&save.d<LV.length))?'<button class=go id=cn>Continuar jornada</button>':''}<p class=f>Como jogar: segure ESPAÇO (ou arraste o fole / use ← →) para dar ar. Melodia: Q W E A S D. As notas iluminadas indicam a sequência. O progresso do desafio é salvo automaticamente.</p><p class=f>As cenas e diálogos são dramatizações; não são falas reais de Sivuca ou de pessoas próximas. As escolhas mudam apenas a experiência do jogador, não os fatos históricos.</p></div>`;
+ msg('Toque as teclas indicadas. Nas fases normais, use Q, W e E; nas fases especiais, também A, S e D.');requestAnimationFrame(loop);
+ui.style.display='flex';ui.innerHTML=`<div class=card style="border:0;background:none"><h1>FOLE</h1><h2>A jornada de Mestre Sivuca</h2><p>Você acompanha <b>Mestre Sivuca</b> desde a infância em Itabaiana até sua consagração como músico de alcance internacional. Cada capítulo revela um momento real de sua trajetória e propõe um desafio musical inspirado nele.</p><button class=go id=n>Começar</button><button class="go alt" id=adm>🔧 Modo admin</button>${(save.current||(save.d>0&&save.d<LV.length))?'<button class=go id=cn>Continuar jornada</button>':''}<p class=f>Como jogar: acompanhe as notas iluminadas. Nas fases normais, use somente Q, W e E. Nas fases especiais, também use A, S e D. Espere cada nota chegar à linha antes de tocar; se errar, o jogo mostra a tecla correta. O progresso é salvo automaticamente.</p><p class=f>As cenas e diálogos são dramatizações; não são falas reais de Sivuca ou de pessoas próximas. As escolhas mudam apenas a experiência do jogador, não os fatos históricos.</p></div>`;
 $('#n').onclick=()=>{save.current=null;sv();ui.style.display='none';init();arrive(0)};
 $('#adm').onclick=()=>{setAdmin(true);ui.style.display='none';init()};
 $('#admin').onclick=()=>setAdmin(!adminOn);
